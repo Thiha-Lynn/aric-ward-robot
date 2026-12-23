@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from textwrap import wrap
 D=Path(__file__).resolve().parent
-shots=json.loads((D/'plan.json').read_text())['shots']
+shots=json.loads((D/'plan.json').read_text(encoding='utf8'))['shots']
 def stamp(t):
     return '00:%02d:%02d,%03d'%(t//60,t%60,(t*1000)%1000)
 sub=[];meta=[';FFMETADATA1','title=ARIC | One Round']

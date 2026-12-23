@@ -1,5 +1,17 @@
 # ARIC Ward Robot · Hospital 3D Lab
 
+## One Round · Blender film and Windows rendering
+
+[Windows RTX 5090 quick start](cinema/README.md) · [Eight-minute narrated storyboard](https://github.com/Thiha-Lynn/aric-ward-robot/releases/download/film-v1.0.0/ARIC-Storyboard.mp4) · [Render-only ZIP](https://github.com/Thiha-Lynn/aric-ward-robot/releases/download/film-v1.0.0/ARIC-Render-Windows.zip)
+
+Clone this repository to follow updates. Open **cinema/Render.cmd** on Windows. Start with the dependency check and eight-frame benchmark. The full render uses 11,520 frames and includes a separate audio mix, chapter markers and selectable English subtitles. The review download uses one still per chapter. The 36-second clip below is the animated preview.
+
+~~~powershell
+git clone --depth 1 https://github.com/Thiha-Lynn/aric-ward-robot.git ARIC
+cd ARIC
+.\cinema\Render.cmd
+~~~
+
 ## Explore the robot and hospital
 
 [3D studio](ARIC-Studio.html) · [36-second video](ARIC-Preview.mp4) · [Editable Blender project](ARIC-Assembly.blend) · [Controls and rebuild instructions](docs/STUDIO.md) · [Component guide and film transcript](docs/COMPONENTS.md)

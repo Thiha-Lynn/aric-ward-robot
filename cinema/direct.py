@@ -6,7 +6,7 @@ from math import sin,cos,pi
 D=Path(__file__).resolve().parent
 s=bpy.context.scene
 assert bpy.app.background and len(bpy.data.scenes)==3
-plan=json.loads((D/'plan.json').read_text())
+plan=json.loads((D/'plan.json').read_text(encoding='utf8'))
 spec=plan['parts']
 parts={o['id']:o for o in s.objects if o.get('id')}
 rig=parts['body'].parent
@@ -101,7 +101,7 @@ for n in [1,2]:
     for z in [4,16]:
         for x in [5,12,19,26,33]:light((X(x),-z,3),115,3.2,(1,.93,.8),(X(x),-z,0))
     # Ceramic finish and brushed handrails run between door openings.
-    for b in json.loads((D.parent/'lab/scene.json').read_text())['boxes']:
+    for b in json.loads((D.parent/'lab/scene.json').read_text(encoding='utf8'))['boxes']:
         if b['kind']!='wall':continue
         x,y,w,d=b['x'],b['y'],b['w'],b['d']
         if y==1:continue

@@ -33,7 +33,7 @@ with ZipFile(root/"ARIC-Lab-Korea.zip","w",compression=ZIP_DEFLATED) as worker:
     for name in ["README.md","scan.cu","team.py","reference.csv"]:
         worker.write(root/"lab/gpu"/name,"ARIC-Lab/"+name)
 with ZipFile(root/"ARIC-Prototype.zip","w",compression=ZIP_DEFLATED) as z:
-    for pattern in ["ARIC-Assembly.blend","ARIC-Preview.mp4","*.js","*.css","*.html","*.svg","*.md","*.py",".gitignore","docs/*","physics/*","reports/*","reports/measured/*","ARIC-Lab-Korea.zip","tests/*","*.command","lab/**/*"]:
+    for pattern in ["cinema/*","cinema/audio/*","ARIC-Assembly.blend","ARIC-Preview.mp4","*.js","*.css","*.html","*.svg","*.md","*.py",".gitignore","docs/*","physics/*","reports/*","reports/measured/*","ARIC-Lab-Korea.zip","tests/*","*.command","lab/**/*"]:
         for p in sorted(root.glob(pattern)):
             if p.is_file() and not p.name.startswith(".DS") and "__pycache__" not in p.parts:
                 z.write(p,Path("aric-ward-robot")/p.relative_to(root))
