@@ -1,0 +1,143 @@
+{
+  "completed": 1296,
+  "summary": [
+    {
+      "route": "pharmacy → ward",
+      "cases": 216,
+      "receiptSeconds": {
+        "min": 192.25,
+        "median": 320.02,
+        "p95": 469.15,
+        "max": 514.15
+      },
+      "dockSeconds": {
+        "min": 377.1,
+        "median": 592.85,
+        "p95": 849.85,
+        "max": 915.1
+      },
+      "baseline": [
+        192.25,
+        377.1,
+        134,
+        2,
+        ""
+      ]
+    },
+    {
+      "route": "opd → lab",
+      "cases": 216,
+      "receiptSeconds": {
+        "min": 91.45,
+        "median": 151.47,
+        "p95": 225,
+        "max": 255
+      },
+      "dockSeconds": {
+        "min": 157.25,
+        "median": 267.15,
+        "p95": 395.3,
+        "max": 440.3
+      },
+      "baseline": [
+        91.45,
+        157.25,
+        56,
+        0,
+        "4.256"
+      ]
+    },
+    {
+      "route": "store → nurses",
+      "cases": 216,
+      "receiptSeconds": {
+        "min": 184.15,
+        "median": 261.75,
+        "p95": 342.95,
+        "max": 372.95
+      },
+      "dockSeconds": {
+        "min": 345.2,
+        "median": 478.15,
+        "p95": 631.2,
+        "max": 678.9
+      },
+      "baseline": [
+        184.15,
+        345.2,
+        110,
+        2,
+        ""
+      ]
+    },
+    {
+      "route": "wardB → lab",
+      "cases": 216,
+      "receiptSeconds": {
+        "min": 310.4,
+        "median": 433.63,
+        "p95": 587.1,
+        "max": 632.1
+      },
+      "dockSeconds": {
+        "min": 376.2,
+        "median": 550.23,
+        "p95": 753.5,
+        "max": 817.4
+      },
+      "baseline": [
+        310.4,
+        376.2,
+        132,
+        2,
+        "4.387"
+      ]
+    },
+    {
+      "route": "pharmacy → opd",
+      "cases": 216,
+      "receiptSeconds": {
+        "min": 78.5,
+        "median": 130.65,
+        "p95": 192.5,
+        "max": 207.5
+      },
+      "dockSeconds": {
+        "min": 133.45,
+        "median": 199.13,
+        "p95": 289.5,
+        "max": 304.5
+      },
+      "baseline": [
+        78.5,
+        133.45,
+        44,
+        0,
+        ""
+      ]
+    },
+    {
+      "route": "nurses → care",
+      "cases": 216,
+      "receiptSeconds": {
+        "min": 188.65,
+        "median": 281,
+        "p95": 386.45,
+        "max": 416.45
+      },
+      "dockSeconds": {
+        "min": 349.7,
+        "median": 500,
+        "p95": 672.4,
+        "max": 722.4
+      },
+      "baseline": [
+        188.65,
+        349.7,
+        120,
+        2,
+        ""
+      ]
+    }
+  ]
+}

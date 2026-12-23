@@ -1,0 +1,41 @@
+[
+  {
+    "strip_center_m": 2.3,
+    "height_mm": 24,
+    "peak_profile_mm": 20.56,
+    "max_speed_mps": 0.54,
+    "halt_reason": "Unsupported floor rise",
+    "alert_travel_m": 0.567,
+    "final_travel_m": 0.612,
+    "final_speed_mps": 0.0,
+    "estimated_front_gap_m": 1.353,
+    "locked": true,
+    "passed": true
+  },
+  {
+    "strip_center_m": 2.65,
+    "height_mm": 24,
+    "peak_profile_mm": 21.77,
+    "max_speed_mps": 0.54,
+    "halt_reason": "Unsupported floor rise",
+    "alert_travel_m": 0.925,
+    "final_travel_m": 0.974,
+    "final_speed_mps": 0.0,
+    "estimated_front_gap_m": 1.335,
+    "locked": true,
+    "passed": true
+  },
+  {
+    "strip_center_m": 3.0,
+    "height_mm": 24,
+    "peak_profile_mm": 23.59,
+    "max_speed_mps": 0.54,
+    "halt_reason": "Unsupported floor rise",
+    "alert_travel_m": 1.29,
+    "final_travel_m": 1.346,
+    "final_speed_mps": 0.0,
+    "estimated_front_gap_m": 1.304,
+    "locked": true,
+    "passed": true
+  }
+]

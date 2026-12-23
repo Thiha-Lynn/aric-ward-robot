@@ -1,0 +1,56 @@
+// Optional visual and interaction smoke test. Requires Playwright and Chrome.
+const {chromium} = require("playwright");
+const {pathToFileURL} = require("node:url");
+const path=require("node:path");
+const tmp=require("node:os").tmpdir();
+const assert=require("node:assert/strict");
+(async()=>{
+  const browser=await chromium.launch({channel:"chrome",headless:true});
+  console.log("Screenshots",tmp);
+  try {
+    const p=await browser.newPage({viewport:{width:1440,height:1024}});
+    const errors=[];
+    p.on("pageerror",error=>errors.push(error.message));
+    await p.goto(pathToFileURL(path.resolve(__dirname,"../index.html")).href);
+    const el=s=>p.locator(s);
+    const wait=async status=>p.waitForFunction(s=>document.getElementById("status").innerText===s,status,{timeout:15000});
+    await p.screenshot({path:path.join(tmp,"aric-desktop.png"),fullPage:true});
+    await p.setViewportSize({width:390,height:844});
+    await p.screenshot({path:path.join(tmp,"aric-phone.png"),fullPage:true});
+    assert.equal(await p.evaluate(()=>document.body.scrollWidth),390);
+    await p.setViewportSize({width:1280,height:900});
+    await el("#openplan").click();
+    assert.equal(await el("#total").textContent(),"฿24,904");
+    await el("#prices input").first().fill("6000");
+    assert.equal(await el("#total").textContent(),"฿26,054");
+    await el("#build").selectOption("2");assert.equal(await el("#total").textContent(),"฿33,310");
+    const [csv]=await Promise.all([p.waitForEvent("download"),el("#savecost").click()]);
+    assert.match(require("node:fs").readFileSync(await csv.path(),"utf8"),/Total,33310/);
+    await el("#dismiss").click();
+    await el("#speed button").last().click();
+    await el("#go").click();await wait("At pickup");
+    await el("#go").click();await wait("At drop-off");
+    await el("#pinform input").fill("1010");await el("#pinform button").click();
+    assert.equal(await el("#latch").innerText(),"Locked");
+    await el("#pinform input").fill("0423");await el("#pinform button").click();await wait("Delivered");
+    await el("#go").click();await wait("Docked");
+    const [d]=await Promise.all([p.waitForEvent("download"),el("#export").click()]);
+    const log=JSON.parse(require("node:fs").readFileSync(await d.path(),"utf8"));
+    assert.equal(log.delivered,true);assert.equal(log.lift.length,6);
+    await el("#reset").click();await el("#task").selectOption("1");
+    await el("#auto").check();
+    await el("[data-test=person]").click();await el("#go").click();await wait("Waiting");
+    await el("#clear").click();await wait("To pickup");
+    await el("#estop").click();await wait("Stopped");await el("#go").click();await el("#go").click();
+    await wait("Docked");assert.match(await el("#temp").innerText(),/°C/);
+    await p.goto(pathToFileURL(path.resolve(__dirname,"../ARIC-Simulator.html")).href);
+    await el("#auto").check();await el("#speed button").last().click();
+    await el("[data-test=wrong]").click();await el("#go").click();await wait("Assistance needed");
+    assert.equal(await el("#latch").innerText(),"Locked");
+    assert.match(await el("#hint").innerText(),/Floor signals disagree/);
+    await el("#go").click();await wait("At dock");
+    assert.deepEqual(errors,[]);
+    console.log("Cost changes, budget export and offline file with wrong-floor fault passed.");
+    console.log("Desktop, phone, manual PIN, lift, export, stop/reset/resume and automated cold route passed.");
+  } finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

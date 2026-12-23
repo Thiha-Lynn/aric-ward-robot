@@ -1,0 +1,80 @@
+[
+  {
+    "strip_center_m": 2.3,
+    "height_mm": 10,
+    "peak_profile_mm": 13.77,
+    "max_speed_mps": 0.54,
+    "halt_reason": "Unsupported floor rise",
+    "alert_travel_m": 0.979,
+    "final_travel_m": 1.028,
+    "final_speed_mps": 0.0,
+    "estimated_front_gap_m": 0.937,
+    "locked": true,
+    "passed": true
+  },
+  {
+    "strip_center_m": 2.65,
+    "height_mm": 10,
+    "peak_profile_mm": 13.82,
+    "max_speed_mps": 0.54,
+    "halt_reason": "Unsupported floor rise",
+    "alert_travel_m": 1.295,
+    "final_travel_m": 1.345,
+    "final_speed_mps": 0.0,
+    "estimated_front_gap_m": 0.962,
+    "locked": true,
+    "passed": true
+  },
+  {
+    "strip_center_m": 3.0,
+    "height_mm": 10,
+    "peak_profile_mm": 13.82,
+    "max_speed_mps": 0.54,
+    "halt_reason": "Unsupported floor rise",
+    "alert_travel_m": 1.646,
+    "final_travel_m": 1.692,
+    "final_speed_mps": 0.0,
+    "estimated_front_gap_m": 0.957,
+    "locked": true,
+    "passed": true
+  },
+  {
+    "strip_center_m": 2.3,
+    "height_mm": 24,
+    "peak_profile_mm": 14.24,
+    "max_speed_mps": 0.54,
+    "halt_reason": "Unsupported floor rise",
+    "alert_travel_m": 0.949,
+    "final_travel_m": 0.997,
+    "final_speed_mps": 0.0,
+    "estimated_front_gap_m": 0.962,
+    "locked": true,
+    "passed": true
+  },
+  {
+    "strip_center_m": 2.65,
+    "height_mm": 24,
+    "peak_profile_mm": 16.2,
+    "max_speed_mps": 0.54,
+    "halt_reason": "Unsupported floor rise",
+    "alert_travel_m": 1.308,
+    "final_travel_m": 1.359,
+    "final_speed_mps": 0.0,
+    "estimated_front_gap_m": 0.941,
+    "locked": true,
+    "passed": true
+  },
+  {
+    "strip_center_m": 3.0,
+    "height_mm": 24,
+    "peak_profile_mm": 15.56,
+    "max_speed_mps": 0.54,
+    "halt_reason": "Unsupported floor rise",
+    "alert_travel_m": 1.659,
+    "final_travel_m": 1.7,
+    "final_speed_mps": 0.0,
+    "estimated_front_gap_m": 0.943,
+    "locked": true,
+    "passed": true
+  }
+]

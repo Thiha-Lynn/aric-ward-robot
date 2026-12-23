@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARIC · Ward simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><svg viewBox="0 0 36 36" width="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#83f4d3"/><path d="M9 24V13l9-5 9 5v11l-9 5z" fill="#143442"/><path d="M18 13v11m-5.5-5.5h11" stroke="#83f4d3" stroke-width="3"/></svg>ARIC <span>Ward Robotics</span></div>
+  <div class="actions"><span class="sandbox"><i></i>Simulation only</span><button id="export" class="ghost"><span data-icon="download"></span>Export log</button><button id="estop"><span data-icon="stop"></span>Emergency stop</button></div>
+</div></header>
+<main>
+  <section class="heading">
+    <div><h1>Delivery control</h1><p>Hospital logistics <b> / </b> Two-floor training map <b> / </b> <button id="openplan">Parts budget ↗</button></p></div>
+    <div class="controls">
+      <strong class="clock"><span data-icon="clock"></span><time id="clock">00:00</time></strong>
+      <button id="pause" class="square" title="Pause simulation" aria-label="Pause simulation"></button>
+      <div id="speed" role="group" aria-label="Simulation speed"><button>1×</button><button>4×</button><button aria-pressed="true">12×</button><button>32×</button></div>
+      <button id="reset" class="square" title="Reset simulation" aria-label="Reset simulation"><span data-icon="reset"></span></button>
+    </div>
+  </section>
+  <div class="layout">
+    <section class="panel map">
+      <div class="maphead"><h2><span data-icon="layers"></span>Floor plan</h2>
+        <div id="floors" role="group" aria-label="View floor"><button aria-pressed="true">L1 <span>Outpatient</span></button><button>L2 <span>Inpatient</span></button></div>
+      </div>
+      <div id="canvas"><svg id="plan" role="img" aria-label="Simulated hospital routes and robot position" viewBox="0 0 912 472"></svg></div>
+      <div class="mapfoot"><span><i class="botkey"></i>Robot</span><span><i class="pathkey"></i>Route</span><span><i class="fromkey">A</i>Pickup</span><span><i class="tokey">B</i>Drop-off</span><button id="follow" aria-pressed="true"><span data-icon="locate"></span>Follow</button></div>
+      <div class="telemetry">
+        <div><span>Speed</span><strong id="velocity">0.00 m/s</strong></div>
+        <div><span>Distance</span><strong id="distance">0.0 m</strong></div>
+        <div><span>Lift A</span><strong id="lift">Standby</strong></div>
+        <div><span>Cold box</span><strong id="temp">—</strong></div>
+      </div>
+    </section>
+    <section class="panel mission">
+      <div class="unit"><div><small>ROBOT 01</small><h2 id="status" aria-live="polite">At dock</h2><div class="charge"><span data-icon="battery"></span><span id="power">96%</span><span class="dot">·</span><span id="level">Level 1</span></div></div><img alt="ARIC wheeled robot with a lockable cargo box" src="robot.svg" /></div>
+      <div class="details">
+        <label for="task">Delivery scenario</label><select id="task"></select>
+        <div class="stops"><div><i class="fromkey">A</i><span id="source"></span><small id="sl"></small></div><div><i class="tokey">B</i><span id="dest"></span><small id="dl"></small></div></div>
+        <div class="cargo"><span data-icon="box"></span><span id="cargo"></span><span id="latch"></span></div>
+        <div class="steps" aria-label="Mission progress"><span>Pickup</span><span>Transit</span><span>Receipt</span><span>Return</span></div>
+        <div id="next">
+          <p id="hint" aria-live="polite"></p>
+          <form id="pinform" hidden><input type="text" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" aria-label="Demo PIN" placeholder="Enter demo PIN" required autocomplete="off"><button class="primary">Receive</button></form>
+          <button id="go" class="primary"></button>
+          <label class="auto"><input type="checkbox" id="auto">Automate staff actions</label>
+        </div>
+      </div>
+    </section>
+    <section class="panel stress">
+      <div class="sectionhead"><h2><span data-icon="sliders"></span>Test conditions</h2><button id="clear">Clear all</button></div>
+      <div id="conditions"></div>
+      <p id="note">Toggle a condition before or during a run. Critical faults require a reset.</p>
+    </section>
+    <section class="panel log">
+      <div class="sectionhead"><h2><span data-icon="activity"></span>Event log</h2><small id="count">0 EVENTS</small></div>
+      <ol id="history"></ol>
+    </section>
+  </div>
+  <footer>ARIC · Research prototype &nbsp; / &nbsp; Synthetic data &nbsp; / &nbsp; No live equipment connected <a href="https://cnacha-mfu.github.io/aric-ward-robot/?lang=en" target="_blank" rel="noopener">Project brief ↗</a></footer>
+</main>
+<dialog id="planner" aria-labelledby="planhead">
+  <div class="sectionhead"><h2 id="planhead">Prototype parts budget</h2><button id="dismiss">Back to simulation ×</button></div>
+  <div class="planbody">
+    <label for="build">Build option</label>
+    <select id="build"><option value="3">Closed lab · 4 GB</option><option value="2">Fuller prototype · 8 GB</option><option value="1">Original ARIC concept</option></select>
+    <p id="basis"></p>
+    <div class="telemetry"><div><span>Parts</span><strong id="parts"></strong></div><div><span>Reserve</span><strong id="reserve"></strong></div><div><span>Total</span><strong id="total"></strong></div><div><span>฿25,000 cap</span><strong id="margin"></strong></div></div>
+    <p>Replace estimates with quotes in whole baht. Edits last until you change options or reload. Lift access, installation, testing, certification and labour are unpriced.</p>
+    <table><thead><tr><th>Component</th><th>THB</th><th>Scope and checks</th></tr></thead><tbody id="prices"></tbody></table>
+    <div class="sectionhead"><button id="defaults">Restore defaults</button><button id="savecost">Export budget ↓</button></div>
+  </div>
+</dialog>
+<script src="lift.js"></script><script src="simulation.js"></script><script src="map.js"></script><script src="app.js"></script>
+<script src="budget.js"></script><script src="planner.js"></script>
+</body></html>

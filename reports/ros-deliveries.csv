@@ -1,0 +1,7 @@
+route,from,to,receipt_s,dock_s,meters,paths,transfers,temperature_samples
+0,pharmacy,ward,189.01,362.32,123.94,11,2,0
+1,opd,lab,63.85,115.75,46.66,3,0,35
+2,store,nurses,173.46,331.89,99.81,9,2,0
+3,wardB,lab,286.92,339.41,114.0,9,2,127
+4,pharmacy,opd,63.32,100.79,37.01,3,0,0
+5,nurses,care,175.09,322.74,106.47,9,2,0

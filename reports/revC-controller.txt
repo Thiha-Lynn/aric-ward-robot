@@ -1,0 +1,55 @@
+Controller starts
+1
+Controller timing warnings
+24
+Controller goals
+57
+Mission events
+2.38s L1 4.08,13.97  Operator stop
+3.03s L1 4.12,13.66  Operator stop
+3.63s L1 4.18,13.31  Operator stop
+2.32s L1 4.07,14.00  Operator stop
+3.00s L1 4.12,13.64  Operator stop
+3.65s L1 4.18,13.30  Operator stop
+98.63s L1 3.97,14.89  Returned to dock
+113.20s L2 31.00,4.50  Gazebo landing confirmed
+246.41s L1 31.00,4.50  Gazebo landing confirmed
+333.37s L1 3.96,14.88  Returned to dock
+96.40s L2 31.00,4.50  Gazebo landing confirmed
+248.93s L1 31.00,4.50  Gazebo landing confirmed
+356.01s L1 3.97,14.89  Returned to dock
+0.43s L1 4.00,14.96  Operator stop
+1.86s L1 4.01,14.86  Operator stop
+3.36s L1 4.01,14.78  Operator stop
+4.97s L1 4.01,14.70  Operator stop
+6.53s L1 4.01,14.63  Operator stop
+8.32s L1 4.02,14.54  Operator stop
+10.38s L1 4.02,14.45  Operator stop
+11.87s L1 4.02,14.38  Operator stop
+13.32s L1 4.02,14.32  Operator stop
+14.53s L1 4.02,14.26  Operator stop
+0.45s L1 4.00,14.94  Operator stop
+2.43s L1 4.01,14.82  Operator stop
+4.12s L1 4.01,14.75  Operator stop
+5.85s L1 4.02,14.66  Operator stop
+7.50s L1 4.02,14.58  Operator stop
+8.85s L1 4.02,14.51  Operator stop
+10.45s L1 4.02,14.44  Operator stop
+12.13s L1 4.02,14.37  Operator stop
+13.86s L1 4.02,14.27  Operator stop
+15.56s L1 4.03,14.15  Operator stop
+0.52s L1 4.00,14.94  Operator stop
+2.19s L1 4.01,14.85  Operator stop
+3.97s L1 4.02,14.73  Operator stop
+5.75s L1 4.02,14.62  Operator stop
+7.38s L1 4.02,14.55  Operator stop
+9.28s L1 4.02,14.44  Operator stop
+11.03s L1 4.02,14.33  Operator stop
+12.71s L1 4.02,14.26  Operator stop
+14.57s L1 4.03,14.13  Operator stop
+16.28s L1 4.03,14.01  Operator stop
+[INFO] [1797931932.672192552] [controller_server]: Cancellation was successful. Stopping the robot.
+[INFO] [1797931932.672231594] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1797931933.021814427] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1797931933.355352219] [controller_server]: Cancellation was successful. Stopping the robot.
+[INFO] [1797931933.355401052] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.

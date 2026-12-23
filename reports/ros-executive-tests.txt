@@ -1,0 +1,14 @@
+test_door_and_occupancy_hold_at_lobby (__main__.MissionTest.test_door_and_occupancy_hold_at_lobby) ... ok
+test_faults_during_ride (__main__.MissionTest.test_faults_during_ride) ... ok
+test_interrupted_threshold (__main__.MissionTest.test_interrupted_threshold) ... ok
+test_quarantine_latches (__main__.MissionTest.test_quarantine_latches) ... ok
+test_reservation_timeout (__main__.MissionTest.test_reservation_timeout) ... ok
+test_routes_with_manual_handoff (__main__.MissionTest.test_routes_with_manual_handoff) ... ok
+test_sensor_timeout (__main__.MissionTest.test_sensor_timeout) ... ok
+test_velocity_and_floor_gate (__main__.MissionTest.test_velocity_and_floor_gate) ... ok
+test_wrong_pin_lockout (__main__.MissionTest.test_wrong_pin_lockout) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.025s
+
+OK

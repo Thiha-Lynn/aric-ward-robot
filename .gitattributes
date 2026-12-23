@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.blend binary
+*.jpg binary
+*.png binary
+*.pgm binary
+*.mp4 binary
+*.m4a binary
+*.zip binary
+*.csv -text

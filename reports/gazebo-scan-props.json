@@ -1,0 +1,30 @@
+[
+  {
+    "prop": "rail",
+    "sensor": "roof",
+    "baseline": 8.165,
+    "measured": 1.795,
+    "detected": true
+  },
+  {
+    "prop": "pole",
+    "sensor": "roof",
+    "baseline": 8.165,
+    "measured": 3.815,
+    "detected": true
+  },
+  {
+    "prop": "low_case",
+    "sensor": "low",
+    "baseline": 12.0,
+    "measured": 1.545,
+    "detected": true
+  },
+  {
+    "prop": "cable",
+    "sensor": "down",
+    "baseline": 0.006152223500388465,
+    "measured": 0.0246396938107714,
+    "detected": true
+  }
+]

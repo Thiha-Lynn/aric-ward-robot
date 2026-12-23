@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARIC · Hospital 3D Lab</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="brand"><b>✚</b> ARIC <span>Hospital 3D Lab</span></div>
+<div class="actions"><span id="engine">Connecting</span><button id="export">Export log ↓</button><button id="stop">⬢ &nbsp;Stop robot</button></div></header>
+<main>
+<section class="floor">
+<div class="row top"><div class="tabs" id="levels"><button class="active">L1 &nbsp; Outpatient</button><button>L2 &nbsp; Inpatient</button></div><div class="tabs" id="views"><button class="active">Orbit</button><button>Follow</button><button>Top</button></div></div>
+<div id="world"><div id="labels"></div><div id="fallback" hidden>WebGL is unavailable. Enable browser graphics acceleration, then reload.</div>
+<div id="scanKey" hidden></div>
+<div class="zoom"><button id="plus" title="Zoom in">+</button><button id="minus" title="Zoom out">−</button><button id="home" title="Reset camera">⌂</button></div>
+<div class="tip">Drag to orbit · Shift + drag to pan · Scroll to zoom</div>
+</div>
+<div class="row under"><label><input type="checkbox" id="scan"> LiDAR rays</label><label><input type="checkbox" checked id="showpaths"> Route</label><label><input type="checkbox" checked id="names"> Stations</label><span id="clock">00:00</span><select id="rate" aria-label="Playback speed"><option>1×</option><option>4×</option><option selected>12×</option><option>32×</option></select></div>
+<div class="metrics"><div>Speed<b id="speed">0.00 m/s</b></div><div>Distance<b id="distance">0.0 m</b></div><div>Lift A<b id="lift">Standby</b></div><div>Latch<b id="lock">Locked</b></div><div>Cold box<b id="cold">—</b></div></div>
+</section>
+<aside>
+<section class="mission">
+<div class="line"><small>WARD ROBOT &nbsp; / &nbsp; 01</small><span id="badge">L1</span></div>
+<h1 id="status" aria-live="polite">Ready at dock</h1>
+<label for="route">Delivery route</label><select id="route"></select>
+<div class="line sub"><span id="cargo"></span><span id="floorpair"></span></div>
+<div class="steps"><span>Pickup</span><span>Transit</span><span>Receipt</span><span>Return</span></div>
+<p id="help"></p>
+<form id="pin" hidden><input type="text" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required placeholder="Demo PIN" aria-label="Demo PIN"><button>Receive</button></form>
+<button id="go">Dispatch robot</button>
+<div class="line"><label><input id="auto" type="checkbox" checked> Auto handoff</label><button id="reset">Reset run</button></div>
+</section>
+<section class="inject"><div class="line"><h2>Test conditions</h2><button id="clear">Clear</button></div>
+<div id="faults"></div></section>
+<section class="history"><h2>Mission log</h2><div id="events"></div></section>
+</aside>
+</main>
+<footer><span id="details">Synthetic hospital · Simulation only</span><a href="ARIC-Hardware.html" target="_blank" rel="noopener">Hardware budget ↗</a><span>Mock lift API &nbsp; / &nbsp; No physical equipment</span></footer>
+<script>/*LIBRARY*/</script><script>/*SHARED*/</script><script>const SITE=/*SITE*/;</script><script>/*SCENE*/</script><script>/*APP*/</script>
+</body></html>

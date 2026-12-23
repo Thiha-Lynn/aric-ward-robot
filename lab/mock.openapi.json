@@ -1,0 +1,657 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ARIC mock elevator",
+    "version": "1.0.0",
+    "description": "Simulation only. The server runs on loopback inside the ROS container. Telemetry includes deliberate fault cases. HTTP success does not grant movement."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8766/mock/v1"
+    }
+  ],
+  "paths": {
+    "/reserve": {
+      "post": {
+        "operationId": "reserve",
+        "summary": "Reserve one mock car between different floors",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reservation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Simulation response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Invalid trip, clearance or stage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Injected offline condition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/state": {
+      "post": {
+        "operationId": "state",
+        "summary": "Read telemetry for an active trip",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Trip"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Simulation response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Telemetry"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Invalid trip, clearance or stage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Injected offline condition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/boarded": {
+      "post": {
+        "operationId": "boarded",
+        "summary": "Confirm simulated boarding and start the ride",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Trip"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Simulation response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ack"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Invalid trip, clearance or stage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Injected offline condition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/release": {
+      "post": {
+        "operationId": "release",
+        "summary": "End the mock trip after exit",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Trip"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Simulation response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ack"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Invalid trip, clearance or stage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Injected offline condition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fault": {
+      "post": {
+        "operationId": "fault",
+        "summary": "Toggle one simulated fault",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Fault"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Simulation response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Faults"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Invalid trip, clearance or stage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Injected offline condition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reset": {
+      "post": {
+        "operationId": "reset",
+        "summary": "Discard the simulated session and clear faults",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reset"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Simulation response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResetAck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Invalid trip, clearance or stage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Injected offline condition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Reservation": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ]
+          },
+          "to": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ]
+          }
+        },
+        "required": [
+          "request",
+          "from",
+          "to"
+        ],
+        "description": "from and to must differ. Reuse the request ID only to replay the same active reservation."
+      },
+      "Booking": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ]
+          },
+          "to": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ]
+          },
+          "trip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fixture": {
+            "type": "boolean"
+          },
+          "car": {
+            "type": "string",
+            "const": "A"
+          }
+        },
+        "required": [
+          "request",
+          "from",
+          "to",
+          "trip",
+          "fixture",
+          "car"
+        ]
+      },
+      "Trip": {
+        "type": "object",
+        "properties": {
+          "trip": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "trip"
+        ]
+      },
+      "Telemetry": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ]
+          },
+          "to": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ]
+          },
+          "trip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fixture": {
+            "type": "boolean"
+          },
+          "car": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ]
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "pickup",
+              "ride"
+            ]
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "at": {
+            "type": "number",
+            "description": "Same-host monotonic seconds"
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "robot",
+              "fire"
+            ]
+          },
+          "reserved": {
+            "type": "boolean"
+          },
+          "still": {
+            "type": "boolean"
+          },
+          "floor": {
+            "enum": [
+              1,
+              2,
+              null
+            ]
+          },
+          "clear": {
+            "type": "boolean"
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "nominal",
+              "lab-80mm-no-gap",
+              "unknown"
+            ]
+          },
+          "sill_mm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "door": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ]
+          },
+          "hold": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "request",
+          "from",
+          "to",
+          "trip",
+          "fixture",
+          "car",
+          "stage",
+          "seq",
+          "at",
+          "service",
+          "reserved",
+          "still",
+          "floor",
+          "clear",
+          "profile",
+          "sill_mm",
+          "door",
+          "hold"
+        ]
+      },
+      "Fault": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "busy",
+              "door",
+              "fire",
+              "fixture",
+              "offline",
+              "other_car",
+              "sill",
+              "stale",
+              "wrong"
+            ]
+          },
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "on"
+        ]
+      },
+      "Faults": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "busy",
+                "door",
+                "fire",
+                "fixture",
+                "offline",
+                "other_car",
+                "sill",
+                "stale",
+                "wrong"
+              ]
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "active"
+        ]
+      },
+      "Ack": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      },
+      "Reset": {
+        "type": "object",
+        "maxProperties": 0
+      },
+      "ResetAck": {
+        "type": "object",
+        "properties": {
+          "simulator": {
+            "const": true
+          }
+        },
+        "required": [
+          "simulator"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "error"
+        ]
+      }
+    }
+  }
+}

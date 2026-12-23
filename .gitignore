@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.DS_Store
+*.pyc
+trials/
+.sound/
+render-output/
+*.blend[0-9]*
+*.bundle
+ARIC-Prototype.zip
+ARIC-Render*.zip
+*.dat
+.env*

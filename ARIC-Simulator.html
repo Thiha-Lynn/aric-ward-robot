@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARIC · Ward simulator</title>
+<style>:root{--navy:#102e3c;--dark:#113544;--teal:#007965;--muted:#58717c;--edge:#d9e4e7;--paper:#fff;--mint:#e3f7f0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--navy);background:#f3f6f7;font-size:14px}
+*{box-sizing:border-box}
+body,h1,h2,p,ol{margin:0}
+button,select,input{color:inherit;font:inherit}
+button,select{cursor:pointer}
+button{font-weight:600;padding:9px 13px;border-radius:9px;border:none;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background-color .14s}
+button:disabled{cursor:default}
+button:hover:enabled{background-color:#eaf0f2}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #439be9;outline-offset:2px}
+button svg,h2 svg,.clock svg,.cargo svg,.charge svg{width:18px;height:18px;display:block;flex:none}
+header{background:var(--navy);color:#fff}
+.bar,main{width:min(1320px,94%);margin:auto}
+.bar,.heading,.maphead,.mapfoot,.sectionhead,.unit,.cargo,footer{display:flex;align-items:center;justify-content:space-between}
+.bar{min-height:72px}
+.brand,.actions,.controls,.sandbox,h2,.clock,.mapfoot span,.charge,.auto,.stops>div{display:flex;align-items:center;gap:10px}
+.brand{font-size:23px;font-weight:780;letter-spacing:-.7px}
+.brand span{border-left:1px solid #4a626b;margin-left:6px;padding-left:16px;font-size:16px;letter-spacing:-.25px;font-weight:500;color:#daeaed}
+.actions{gap:14px;font-size:13px}
+.sandbox{margin-right:10px;color:#c5e6e2;font-size:13px;gap:8px}
+.sandbox i,.botkey{height:8px;width:8px;border-radius:50%;background:#73ebca;box-shadow:0 0 0 4px #73ebca16}
+.ghost{border:1px solid #47626e}
+.ghost:hover:enabled{background:#284a58}
+#estop{background:#c83a47;border:1px solid #ed6670;color:white}
+#estop:hover{background:#ad2935}
+.heading{padding:25px 0 21px;gap:16px}
+h1{font-size:30px;letter-spacing:-1px;font-weight:690}
+p{line-height:1.5;color:var(--muted);font-size:13px}
+.heading p{margin-top:4px;font-size:14px}
+.heading b{padding:0 4px;color:#90a5ad;font-weight:400}
+.controls{gap:8px}
+.clock{font-variant-numeric:tabular-nums;font-weight:650;font-size:18px;letter-spacing:.3px;margin-right:8px;gap:7px}
+.clock svg,.sectionhead h2 svg,.maphead h2 svg{color:#52747e}
+.square,#speed,#floors{border:1px solid #d6e1e4;background:white;border-radius:10px;display:flex}
+.square{width:40px;height:40px;padding:0}
+#speed,#floors{padding:3px;font-size:13px;gap:2px}
+#speed button,#floors button{border-radius:7px;padding:8px 12px;min-height:32px;line-height:1.1;color:var(--muted)}
+#speed [aria-pressed=true]{background:var(--navy);color:white}
+#floors{background:#edf3f4;border:none}
+#floors [aria-pressed=true]{background:white;color:var(--navy);box-shadow:0 1px 3px #23435826}
+.layout{display:grid;grid-template-columns:minmax(0,2.24fr) minmax(338px,1fr);gap:18px}
+.panel{border:1px solid var(--edge);border-radius:17px;background:white;overflow:hidden;box-shadow:0 2px 5px #10394704}
+h2{font-size:17px;font-weight:670;letter-spacing:-.35px}
+.map{display:flex;flex-direction:column}
+.maphead,.sectionhead,.mapfoot{padding:15px 22px;gap:10px;flex-wrap:wrap}
+.maphead{border-bottom:1px solid var(--edge)}
+#canvas{background:radial-gradient(#c4d4d785 0.9px,transparent 1px) 0 0/16px 16px,#f5f9fa;flex:auto;display:flex;align-items:center;min-height:310px;padding:9px}
+#plan{width:100%;display:block}
+.mapfoot{justify-content:start;gap:20px;font-size:12px;font-weight:550;color:var(--muted);padding-block:12px;border-top:1px solid var(--edge)}
+.mapfoot span{gap:7px}
+.mapfoot i{display:inline-flex}
+.botkey{background:#097867;border:1px solid white;width:12px;height:12px;box-shadow:0 0 0 3px #c8ede6}
+.pathkey{width:22px;border-top:3px dashed #008b76}
+.fromkey,.tokey{color:white;font-style:normal;align-items:center;justify-content:center;font-weight:700;font-size:11px;width:19px;height:19px;border-radius:50%;background:#007e6d}
+.tokey{background:#5362b0}
+#follow{margin-left:auto;font-size:12px;padding:7px 9px;border:1px solid var(--edge)}
+#follow[aria-pressed=true]{color:var(--teal);background:#edfaf6;border-color:#b8e6da}
+#follow svg{width:15px;height:15px}
+.telemetry{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--edge);padding:18px 0;gap:0;background:#fcfdfd}
+.telemetry>div{padding:0 20px;border-right:1px solid var(--edge)}
+.telemetry>div:last-child{border:0}
+.telemetry strong{display:block;font-size:18px;font-variant-numeric:tabular-nums;font-weight:620;margin-top:5px;white-space:nowrap}
+.telemetry span{font-size:12px;color:var(--muted)}
+.unit{padding:20px 24px;position:relative;background:linear-gradient(107deg,#e1f6ee 20%,#d8ebea);min-height:139px;isolation:isolate}
+.unit:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(125deg,transparent 0 20px,#ffffff5c 21px 22px);mask-image:linear-gradient(to right,transparent 25%,black);z-index:-1}
+.unit img{width:42%;height:141px;position:absolute;right:2%;bottom:0;object-fit:contain}
+.unit>div{max-width:65%}
+small{color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.75px}
+.unit small{color:#227365;letter-spacing:1.45px}
+.unit h2{font-size:23px;letter-spacing:-.8px;margin:5px 0 10px}
+.charge{gap:6px;font-size:13px;color:#365963;font-weight:550}
+.charge svg{width:21px;height:21px;color:var(--teal)}
+.dot{opacity:.5;padding:0 2px}
+.details{padding:20px 22px;display:flex;flex-direction:column;flex:1}
+.details>label{font-size:13px;font-weight:630}
+select,input[type=text]{background:white;border:1px solid #cddcdf;border-radius:9px;min-height:42px;padding:8px 12px;width:100%;margin-top:8px;font-weight:530}
+select:disabled{opacity:1;background:#f6f9fa;color:#42616d;cursor:default}
+.stops{display:grid;gap:17px;margin:18px 0;position:relative}
+.stops:before{content:"";height:32px;position:absolute;left:11px;top:15px;border-left:1.5px dashed #9eb6bc}
+.stops i{display:flex;width:23px;height:23px;z-index:1}
+.stops span{font-weight:580}
+.stops small{margin-left:auto;background:#f1f5f6;padding:4px 8px;border-radius:5px;letter-spacing:0}
+.cargo{gap:7px;color:#476572;background:#f4f7f8;padding:11px;border-radius:9px;font-size:13px;margin-bottom:16px}
+#latch{margin-left:auto;font-size:12px;font-weight:600;display:flex;align-items:center;gap:4px;color:var(--teal)}
+#latch svg{width:15px}
+.mission{display:flex;flex-direction:column}
+#next{margin-top:auto}
+#hint{margin-bottom:11px}
+#hint:empty{display:none}
+.primary{background:#007963;color:white;border:0;font-size:15px;font-weight:600;min-height:46px}
+.primary:hover:enabled{background:#006454}
+#go{width:100%}
+#go:disabled{background:#eef4f5;color:#496973}
+#pinform:not([hidden]){display:flex;gap:8px}
+#pinform input{margin:0;min-width:0}
+.auto{justify-content:center;gap:7px;font-size:13px;color:var(--muted);margin-top:13px;cursor:pointer}
+.auto input{accent-color:#007962;width:15px;height:15px;cursor:pointer;margin:0}
+.sectionhead{padding-block:17px 13px}
+.sectionhead button{padding:3px 0;color:var(--teal);font-size:13px}
+#conditions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:3px 21px 0}
+#conditions button{padding:13px 7px;border:1px solid #d8e3e6;gap:7px;font-size:13px;font-weight:530;color:#315362}
+#conditions button[aria-pressed=true]{background:#fff2df;border-color:#d68a27;color:#925006}
+#note{padding:13px 22px 18px;font-size:12px}
+#history{list-style:none;font-size:13px;max-height:146px;overflow:auto;padding:0 22px 12px}
+#history li{display:flex;gap:13px;border-bottom:1px solid #edf1f3;padding:9px 0;align-items:baseline}
+#history time{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+footer{padding:20px 2px;font-size:12px;color:var(--muted);gap:15px}
+a{color:var(--teal);text-decoration:none}
+.warn{color:#ac3928}
+[hidden]{display:none!important}
+@media(max-width:1120px){#conditions{grid-template-columns:repeat(2,minmax(0,1fr))}#history{max-height:240px}.mapfoot{gap:11px}.telemetry>div{padding:0 12px}.telemetry strong{font-size:16px}}
+@media(max-width:920px){.layout{grid-template-columns:1fr}.bar,.heading{flex-wrap:wrap}.bar{padding-block:13px;gap:10px}.sandbox{display:none}.details{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}.stops{grid-column:1;grid-row:3;margin:0}.cargo{grid-row:1;grid-column:2;margin:0}.details>label{align-self:end}select{grid-column:1;grid-row:2;margin:0}#next{grid-row:2/4;grid-column:2;align-self:center;margin:0}.unit img{width:180px}.unit{min-height:115px}.unit img{height:118px}.mapfoot{gap:20px}}
+@media(max-width:650px){.brand{font-size:19px}.brand span{font-size:13px;padding-left:10px;margin-left:0}.actions{gap:6px;margin-left:auto}.bar{gap:12px}.bar button{font-size:12px;padding:8px}.heading{padding:18px 0}.heading h1{font-size:24px}.heading p{font-size:13px}.controls{width:100%;justify-content:space-between;gap:4px}.clock{font-size:16px;margin:0}#speed button{padding:6px 8px}#canvas{min-height:0;padding:8px 0;overflow:auto}#plan{min-width:500px}.maphead,.mapfoot,.sectionhead{padding:10px 13px}.mapfoot{gap:10px;font-size:11px}.mapfoot span{gap:4px}#follow{padding:5px}#follow svg,#floors span{display:none}.telemetry span{font-size:11px}.telemetry strong{font-size:13px}.telemetry>div{padding:0 7px}.telemetry{padding-block:12px}.details{display:flex}.stops{margin-block:4px}#next{align-self:stretch}.layout{gap:13px}.panel{border-radius:13px}#conditions{padding:0 12px}#conditions button{font-size:12px}.unit>div{max-width:62%}.unit img{width:36%}.sandbox{display:flex;position:absolute;right:4%;top:24px;font-size:12px}.actions{width:100%;justify-content:space-between}footer{flex-wrap:wrap}}
+.steps{display:flex;justify-content:space-between;gap:6px;margin:6px 0 20px;font-size:12px;color:var(--muted)}
+.steps span{display:block;flex:1;text-align:center}
+.steps span:before{content:"";display:block;height:5px;border-radius:10px;background:#e0eaed;margin-bottom:7px}
+.steps .past:before{background:#69c5ae}
+.steps .current:before{background:var(--teal)}
+.steps .current{color:var(--teal);font-weight:700}
+@media(min-width:651px) and (max-width:920px){.steps{grid-column:1/-1;margin:5px 0}}
+@media(max-width:650px){#plan{min-width:0}.steps{margin-bottom:0}#plan text{font-size:19px}.unit h2{font-size:20px}}
+@media(max-width:365px){.brand span{display:none}.mapfoot{gap:7px}.mapfoot span{font-size:10px}#follow{font-size:10px}#speed button{padding:6px}}
+#openplan{color:var(--teal);padding:0;font-size:13px}
+dialog{width:min(800px,94vw);padding:0;color:var(--navy);border-radius:16px;border:1px solid #cbdddf;max-height:90vh}
+dialog::backdrop{background:#0c273b8c}
+dialog>.sectionhead{position:sticky;top:0;background:white;border-bottom:1px solid var(--edge)}
+.planbody{padding:18px 22px 12px}
+.planbody p{padding:12px 0}
+.planbody .telemetry{background:#edf8f5;border-radius:10px;border:0;grid-template-columns:1fr 1fr 1fr 1.5fr}
+.planbody table{text-align:left;border-collapse:collapse;font-size:13px;line-height:1.45}
+.planbody th,.planbody td{padding:7px;border-bottom:1px solid var(--edge)}
+.planbody th{background:#f3f6f7}
+.planbody td:first-child{font-weight:600;min-width:120px}
+.planbody td:nth-child(3){color:var(--muted);font-size:12px}
+.planbody input{font-size:14px;width:95px;padding:7px 3px 7px 9px;border:1px solid #bed1d7;border-radius:6px}
+@media(max-width:650px){.planbody{padding:10px}.planbody .telemetry{grid-template-columns:1fr 1fr;gap:12px}.planbody th,.planbody td{padding:4px}.planbody td:first-child{min-width:0}.planbody input{width:72px}.heading p{font-size:12px}#openplan{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><svg viewBox="0 0 36 36" width="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#83f4d3"/><path d="M9 24V13l9-5 9 5v11l-9 5z" fill="#143442"/><path d="M18 13v11m-5.5-5.5h11" stroke="#83f4d3" stroke-width="3"/></svg>ARIC <span>Ward Robotics</span></div>
+  <div class="actions"><span class="sandbox"><i></i>Simulation only</span><button id="export" class="ghost"><span data-icon="download"></span>Export log</button><button id="estop"><span data-icon="stop"></span>Emergency stop</button></div>
+</div></header>
+<main>
+  <section class="heading">
+    <div><h1>Delivery control</h1><p>Hospital logistics <b> / </b> Two-floor training map <b> / </b> <button id="openplan">Parts budget ↗</button></p></div>
+    <div class="controls">
+      <strong class="clock"><span data-icon="clock"></span><time id="clock">00:00</time></strong>
+      <button id="pause" class="square" title="Pause simulation" aria-label="Pause simulation"></button>
+      <div id="speed" role="group" aria-label="Simulation speed"><button>1×</button><button>4×</button><button aria-pressed="true">12×</button><button>32×</button></div>
+      <button id="reset" class="square" title="Reset simulation" aria-label="Reset simulation"><span data-icon="reset"></span></button>
+    </div>
+  </section>
+  <div class="layout">
+    <section class="panel map">
+      <div class="maphead"><h2><span data-icon="layers"></span>Floor plan</h2>
+        <div id="floors" role="group" aria-label="View floor"><button aria-pressed="true">L1 <span>Outpatient</span></button><button>L2 <span>Inpatient</span></button></div>
+      </div>
+      <div id="canvas"><svg id="plan" role="img" aria-label="Simulated hospital routes and robot position" viewBox="0 0 912 472"></svg></div>
+      <div class="mapfoot"><span><i class="botkey"></i>Robot</span><span><i class="pathkey"></i>Route</span><span><i class="fromkey">A</i>Pickup</span><span><i class="tokey">B</i>Drop-off</span><button id="follow" aria-pressed="true"><span data-icon="locate"></span>Follow</button></div>
+      <div class="telemetry">
+        <div><span>Speed</span><strong id="velocity">0.00 m/s</strong></div>
+        <div><span>Distance</span><strong id="distance">0.0 m</strong></div>
+        <div><span>Lift A</span><strong id="lift">Standby</strong></div>
+        <div><span>Cold box</span><strong id="temp">—</strong></div>
+      </div>
+    </section>
+    <section class="panel mission">
+      <div class="unit"><div><small>ROBOT 01</small><h2 id="status" aria-live="polite">At dock</h2><div class="charge"><span data-icon="battery"></span><span id="power">96%</span><span class="dot">·</span><span id="level">Level 1</span></div></div><img alt="ARIC wheeled robot with a lockable cargo box" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTgwIDE2NiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9IndoaXRlIiB4Mj0iMC4xNSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkMWRmZTQiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJzaWRlIj48c3RvcCBzdG9wLWNvbG9yPSIjYjdjYmQzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODlhNmIyIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iYmFzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzM4NWE2OCIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiMxYzM1NDMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDI4MzUiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJzaGFkb3ciPjxzdG9wIHN0b3AtY29sb3I9IiMzMDUyNWYiIHN0b3Atb3BhY2l0eT0iLjM4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzA1MjVmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50Pgo8L2RlZnM+CjxlbGxpcHNlIGN4PSI5MCIgY3k9IjE0NSIgcng9Ijg2IiByeT0iMTkiIGZpbGw9InVybCgjc2hhZG93KSIvPgo8ZyBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KIDxwYXRoIGQ9Ik0zOSAxMzN2OWwxMiA0IDktNXYtOG01MS0xdjEycTYgOSAxNi0ydi0xMW05LTl2MTBxNCA3IDEwLTJ2LTExIiBmaWxsPSIjMTMyNTMxIi8+CiA8cGF0aCBkPSJtMjUgMTEyIDc0IDExIDU3LTE4djIycTAgNS01IDdsLTUwIDE4LTcxLTEycS01IDAtNS02eiIgZmlsbD0idXJsKCNiYXNlKSIvPgogPGVsbGlwc2UgY3g9IjEyMCIgY3k9IjEzNSIgcng9IjEyIiByeT0iMTYiIGZpbGw9IiMwZDI1MzIiIHRyYW5zZm9ybT0icm90YXRlKDEzIDEyMCAxMzUpIi8+CiA8ZWxsaXBzZSBjeD0iMTIzIiBjeT0iMTM1IiByeD0iOCIgcnk9IjEyIiBmaWxsPSIjN2I5MjlhIiB0cmFuc2Zvcm09InJvdGF0ZSgxMyAxMjMgMTM1KSIvPgogPGVsbGlwc2UgY3g9IjEyNCIgY3k9IjEzNSIgcng9IjUiIHJ5PSI4IiBmaWxsPSIjMjc0NzUxIi8+CiA8cGF0aCBkPSJNMjggMTA3cTAtMyA1LTVsNTEtMTQgNjcgOHE1IDEgNSA1djEzbC01NiAyMC03Mi0xMnoiIGZpbGw9InVybCgjc2lkZSkiLz4KIDxwYXRoIGQ9Im0yOCAxMDcgNzIgMTF2MTZsLTcyLTEyeiIgZmlsbD0idXJsKCN3aGl0ZSkiLz4KIDxwYXRoIGQ9Im0zOSAxMTQgNDkgNyIgc3Ryb2tlPSIjMDRiMTkxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMyIvPgogPHBhdGggZD0ibTM0IDEwOCA2MyAxMCA1MS0xN1YzN0w4MiAyNyAzNCA0MnoiIGZpbGw9InVybCgjYmFzZSkiLz4KIDxwYXRoIGQ9Im0zNSA0MiA2MiA5djYzbC02Mi0xMHEtNC0xLTQtNVY0OFoiIGZpbGw9InVybCgjd2hpdGUpIi8+CiA8cGF0aCBkPSJtOTcgNTEgNTEtMTR2NTlsLTUxIDE4WiIgZmlsbD0idXJsKCNzaWRlKSIvPgogPHBhdGggZD0ibTMxIDYwIDY2IDEwIDUxLTE2IiBzdHJva2U9IiMwYzY3NzIiIHN0cm9rZS13aWR0aD0iNyIgZmlsbD0ibm9uZSIvPgogPHBhdGggZD0ibTQzIDYzIDEyIDIiIHN0cm9rZT0iIzkxZmZkYiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiA8cGF0aCBkPSJtNTggODEgNSAuNzV2LTVsNiAuODV2NWw1IC43NXY2bC01LS43NXY1bC02LS44NXYtNWwtNS0uNzV6IiBmaWxsPSIjMDc4ZTdiIi8+CiA8cGF0aCBkPSJtMTA1IDczIDM0LTExdjI4bC0zNCAxMnoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzgxOWNhOCIvPgogPHBhdGggZD0ibTExOCA3NSA4LTMiIHN0cm9rZT0iIzU0NzQ4MCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KIDxwYXRoIGQ9Ik0yOSA0MXY5bDY4IDEwIDU0LTE2VjM0eiIgZmlsbD0iI2RkZTllZSIvPgogPHBhdGggZD0iTTI5IDQxIDgwIDI3bDcxIDctNTQgMTd6IiBmaWxsPSIjZmZmIi8+CiA8cGF0aCBkPSJtOTcgNTEgNTQtMTd2MTBMOTcgNjB6IiBmaWxsPSIjYTZiZmM3Ii8+CiA8ZWxsaXBzZSBjeD0iNjIiIGN5PSIzNyIgcng9IjE0IiByeT0iNCIgZmlsbD0iIzllYjJiOCIvPgogPHBhdGggZD0iTTQ5IDMxdjZxMTMgNSAyNiAwdi02IiBmaWxsPSIjMTUyZjNmIi8+CiA8ZWxsaXBzZSBjeD0iNjIiIGN5PSIzMSIgcng9IjEzIiByeT0iMy4yIiBmaWxsPSIjNDA2MDZmIi8+CiA8cGF0aCBkPSJtMTAyIDM1IDUtMTcgMTAgMS00IDE3eiIgZmlsbD0iIzY0N2Y4YyIvPgogPHBhdGggZD0ibTg3IDUgNDMgNXEzIDEgMiA0bC02IDE5LTQ2LTZ6IiBmaWxsPSIjNzg5MzlmIi8+CiA8cGF0aCBkPSJtODUgNSA0MyA1LTYgMjEtNDQtNXoiIGZpbGw9IiMxNDM0NDMiIHN0cm9rZT0iI2Y2ZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KIDxwYXRoIGQ9Im05MSAxNSAyMCAybS0yMSAzIDEzIDEuMyIgc3Ryb2tlPSIjODFlYWQyIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogPGNpcmNsZSBjeD0iMTE3IiBjeT0iMTkiIHI9IjIiIGZpbGw9IiNmZmYiLz4KIDxlbGxpcHNlIGN4PSIxMjYiIGN5PSIzNi41IiByeD0iNiIgcnk9IjIuNSIgZmlsbD0iI2ZkYWYzOCIvPgogPHBhdGggZD0iTTEyMSAzM3YzcTUgMiAxMCAwdi0zeiIgZmlsbD0iI2JlMjQzMyIvPgogPGVsbGlwc2UgY3g9IjEyNiIgY3k9IjMzIiByeD0iNSIgcnk9IjEuNiIgZmlsbD0iI2YzNDk1MCIvPgo8L2c+PC9zdmc+Cg==" /></div>
+      <div class="details">
+        <label for="task">Delivery scenario</label><select id="task"></select>
+        <div class="stops"><div><i class="fromkey">A</i><span id="source"></span><small id="sl"></small></div><div><i class="tokey">B</i><span id="dest"></span><small id="dl"></small></div></div>
+        <div class="cargo"><span data-icon="box"></span><span id="cargo"></span><span id="latch"></span></div>
+        <div class="steps" aria-label="Mission progress"><span>Pickup</span><span>Transit</span><span>Receipt</span><span>Return</span></div>
+        <div id="next">
+          <p id="hint" aria-live="polite"></p>
+          <form id="pinform" hidden><input type="text" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" aria-label="Demo PIN" placeholder="Enter demo PIN" required autocomplete="off"><button class="primary">Receive</button></form>
+          <button id="go" class="primary"></button>
+          <label class="auto"><input type="checkbox" id="auto">Automate staff actions</label>
+        </div>
+      </div>
+    </section>
+    <section class="panel stress">
+      <div class="sectionhead"><h2><span data-icon="sliders"></span>Test conditions</h2><button id="clear">Clear all</button></div>
+      <div id="conditions"></div>
+      <p id="note">Toggle a condition before or during a run. Critical faults require a reset.</p>
+    </section>
+    <section class="panel log">
+      <div class="sectionhead"><h2><span data-icon="activity"></span>Event log</h2><small id="count">0 EVENTS</small></div>
+      <ol id="history"></ol>
+    </section>
+  </div>
+  <footer>ARIC · Research prototype &nbsp; / &nbsp; Synthetic data &nbsp; / &nbsp; No live equipment connected <a href="https://cnacha-mfu.github.io/aric-ward-robot/?lang=en" target="_blank" rel="noopener">Project brief ↗</a></footer>
+</main>
+<dialog id="planner" aria-labelledby="planhead">
+  <div class="sectionhead"><h2 id="planhead">Prototype parts budget</h2><button id="dismiss">Back to simulation ×</button></div>
+  <div class="planbody">
+    <label for="build">Build option</label>
+    <select id="build"><option value="3">Closed lab · 4 GB</option><option value="2">Fuller prototype · 8 GB</option><option value="1">Original ARIC concept</option></select>
+    <p id="basis"></p>
+    <div class="telemetry"><div><span>Parts</span><strong id="parts"></strong></div><div><span>Reserve</span><strong id="reserve"></strong></div><div><span>Total</span><strong id="total"></strong></div><div><span>฿25,000 cap</span><strong id="margin"></strong></div></div>
+    <p>Replace estimates with quotes in whole baht. Edits last until you change options or reload. Lift access, installation, testing, certification and labour are unpriced.</p>
+    <table><thead><tr><th>Component</th><th>THB</th><th>Scope and checks</th></tr></thead><tbody id="prices"></tbody></table>
+    <div class="sectionhead"><button id="defaults">Restore defaults</button><button id="savecost">Export budget ↓</button></div>
+  </div>
+</dialog>
+<script>
+// Simulation port only. No network, lift or GPIO control.
+(function (root) {
+  "use strict";
+  // An observation is evidence about a specific booked car, never an instruction to move.
+  function assess(booking, state, now, lastSeq, floor) {
+    if (!state || !booking || typeof booking.trip!=="string" || !booking.trip.trim() ||
+        typeof booking.car!=="string" || !booking.car.trim() || ![1,2].includes(booking.from) ||
+        ![1,2].includes(booking.to) || booking.to===booking.from ||
+        ![booking.from,booking.to].includes(floor) ||
+        state.trip !== booking.trip || state.car !== booking.car)
+      return "session";
+    if (!Number.isFinite(now) || !Number.isSafeInteger(lastSeq) || lastSeq<0 ||
+        !Number.isSafeInteger(state.seq) || state.seq <= lastSeq ||
+        !Number.isFinite(state.at) || now < state.at || now - state.at > 1) return "stale";
+    if (state.service !== "robot" || state.reserved !== true) return "service";
+    if (state.still !== true) return "moving";
+    if (state.floor !== floor || state.localFloor !== floor) return "floor";
+    if (state.door !== "open" || state.localOpening !== true || state.hold !== true) return "door";
+    if (state.clear !== true) return "occupied";
+    return "clear";
+  }
+  class MockLift {
+    constructor() { this.n = 0; this.booking = null; this.log = []; }
+    reserve(from, to, now) {
+      if (this.booking || ![1,2].includes(from) || ![1,2].includes(to) || from === to)
+        throw Error("Invalid or overlapping booking");
+      this.booking = {trip: "demo-" + ++this.n, car: "A", from, to};
+      this.seq = 0;
+      this.riding = false;
+      this.ready = now + 5;
+      this.log.push({action:"reserve", at:now, ...this.booking});
+      return {...this.booking};
+    }
+    board(trip, now) {
+      if (trip !== this.booking?.trip || this.riding || now < this.ready) throw Error("Invalid boarding");
+      this.riding = true;
+      this.ready = now + 9;
+      this.log.push({action:"boarded", trip, at:now});
+    }
+    observe(now, faults) {
+      const {trip,car,from,to} = this.booking;
+      if (faults.offline) return null;
+      const still = now >= this.ready;
+      const floor = this.riding ? to : from;
+      const open = still && !faults.door;
+      return {trip, car, seq: ++this.seq, at: now, service:"robot", reserved:true,
+        still, floor: still ? floor : null,
+        localFloor: this.riding && faults.wrong ? from : floor,
+        door: open ? "open" : "closed", localOpening:open, hold:open, clear:!faults.busy};
+    }
+    release(trip, now) {
+      if (trip !== this.booking?.trip || !this.riding || now < this.ready) throw Error("Invalid release");
+      this.log.push({action:"release", trip, at:now});
+      this.booking = null;
+    }
+  }
+  const api = {assess,MockLift};
+  if (typeof module !== "undefined") module.exports = api;
+  else root.Lift = api;
+})(globalThis);
+
+</script><script>
+(function (root) {
+  "use strict";
+  const {MockLift, assess} = typeof module !== "undefined" ? require("./lift.js") : root.Lift;
+  const DT = 0.05, PIN = "0423"; // Public UI fixture only.
+  const stations = {
+    dock: [1,4,15,"Charging dock"], pharmacy:[1,9,6,"Pharmacy"], lab:[1,21,6,"Laboratory"],
+    opd:[1,15,15,"OPD clinic"], store:[1,26,15,"Supply store"],
+    ward:[2,9,6,"Ward A"], nurses:[2,21,6,"Nurses’ station"],
+    wardB:[2,15,15,"Ward B"], care:[2,26,15,"Treatment"],
+  };
+  const jobs = [
+    {from:"pharmacy",to:"ward",cargo:"Medicine",cold:false},
+    {from:"opd",to:"lab",cargo:"Chilled sample",cold:true},
+    {from:"store",to:"nurses",cargo:"Supplies",cold:false},
+    {from:"wardB",to:"lab",cargo:"Chilled sample",cold:true},
+    {from:"pharmacy",to:"opd",cargo:"Documents",cold:false},
+    {from:"nurses",to:"care",cargo:"Clean linen",cold:false}
+  ];
+  const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+  const angle = v => Math.atan2(Math.sin(v),Math.cos(v));
+  const pt = (x,y) => ({x,y});
+  const position = id => pt(stations[id][1],stations[id][2]);
+  const lobby = pt(31,8), car = pt(31,4.5);
+  const isBlocked = (a,b) => a.y === 8 && b.y === 8 && Math.min(a.x,b.x) === 15 && Math.max(a.x,b.x) === 21;
+
+  // Two parallel aisles. A graph node is a surveyed stopping point in a future map.
+  function route(floor, start, goal, closure=false) {
+    const nodes = new Map(), key = p => p.x+","+p.y;
+    function connect(a,b) {
+      if (closure && isBlocked(a,b)) return;
+      for (const [p,q] of [[a,b],[b,a]]) {
+        if (!nodes.has(key(p))) nodes.set(key(p), {p,edges:[],cost:Infinity});
+        nodes.get(key(p)).edges.push(q);
+      }
+    }
+    let prev;
+    for (const x of [4,9,15,21,26,31,34]) {
+      for (const y of [8,13]) if (prev) connect(pt(prev,y),pt(x,y));
+      if ([4,15,26,34].includes(x)) connect(pt(x,8),pt(x,13));
+      prev=x;
+    }
+    for (const [f,x,y] of Object.values(stations)) if(f===floor) connect(pt(x,y),pt(x,y<8?8:13));
+    const pending = new Set(nodes.values());
+    const origin=nodes.get(key(start)), end=nodes.get(key(goal));
+    if (!origin || !end) throw Error("Route must start and end at a mapped stop");
+    origin.cost=0;
+    while (pending.size) {
+      let u;
+      for (const p of pending) if (!u || p.cost<u.cost) u=p;
+      if (!Number.isFinite(u.cost)) break;
+      pending.delete(u);
+      if(u===end) break;
+      for(const q of u.edges) {
+        const v=nodes.get(key(q)), d=u.cost+distance(u.p,q);
+        if (d<v.cost) {v.cost=d; v.prev=u;}
+      }
+    }
+    if(!Number.isFinite(end.cost)) throw Error("No path");
+    const path=[];
+    for(let cur=end;cur!==origin;cur=cur.prev) path.unshift(cur.p);
+    return path;
+  }
+
+  class Run {
+    constructor(index=0, options={}) {
+      this.index=index;
+      this.job=jobs[index];
+      this.floor=1; this.pos=position("dock"); this.yaw=-Math.PI/2;
+      this.speed=0; this.elapsed=0; this.ticks=0; this.total=0; this.battery=options.battery??96;
+      this.maxSpeed=options.speed??0.55;
+      this.events=[]; this.samples=[]; this.path=[]; this.phase="ready"; this.leg="pickup";
+      this.locked=true; this.loaded=false; this.delivered=false; this.tries=0;
+      this.faults={person:false,closure:false,busy:false,door:false,offline:false,wrong:false,hot:false,low:false};
+      this.stop=""; this.alert=""; this.hold=""; this.temp=null;
+      this.lift=options.lift || new MockLift(); this.booking=null; this.crossings=0;
+      this.plan();
+    }
+    event(type, detail={}) {
+      this.events.push({at:this.elapsed,floor:this.floor,type,...detail});
+    }
+    get target() {
+      return this.leg==="pickup"?this.job.from:this.leg==="delivery"?this.job.to:"dock";
+    }
+    get halted(){return !!(this.stop || this.alert || this.hold);}
+    get liftActive(){return !!this.booking;}
+    get atDock(){return this.phase==="ready" || this.phase==="complete";}
+    plan() {
+      this.needsLift=stations[this.target][0]!==this.floor;
+      this.path=route(this.floor,this.pos,this.needsLift?lobby:position(this.target),this.faults.closure);
+      this.replan=false;
+    }
+    dispatch() {
+      if(this.phase!=="ready" || this.stop || this.alert) return false;
+      if(this.battery<30 || this.faults.low) {this.event("charge_required");return false;}
+      this.phase="drive"; this.event("dispatch",{from:this.job.from,to:this.job.to});return true;
+    }
+    lock() {
+      if(this.phase!=="load" || this.halted) return false;
+      this.loaded=true; this.locked=true; this.leg="delivery";
+      this.phase="drive"; this.event("sealed",{actor:"demo-sender",station:this.job.from});
+      if(this.job.cold){this.temp=4.2; this.sample();}
+      this.plan();return true;
+    }
+    receive(pin) {
+      if(this.phase!=="receive" || this.halted || !this.loaded) return false;
+      if(pin!==PIN) {
+        this.tries++;this.event("denied");
+        if(this.tries>=3) this.fail("locked_out");
+        return false;
+      }
+      if(this.job.cold) this.sample();
+      if(this.alert) return false;
+      this.locked=false;this.event("released",{actor:"demo-receiver",station:this.job.to});
+      this.loaded=false;this.delivered=true;this.receipt=this.elapsed;this.phase="close";
+      return true;
+    }
+    close() {
+      if(this.phase!=="close" || this.halted) return false;
+      this.locked=true;this.leg="return";this.phase="drive"; this.event("return");this.plan();return true;
+    }
+    emergency() {
+      this.stop="estop";this.speed=0;this.event("estop");
+    }
+    rearm() {
+      if(this.stop!=="estop") return false;
+      this.stop="rearmed";this.event("rearmed");return true;
+    }
+    resume() {
+      if(this.stop!=="rearmed" || this.alert) return false;
+      this.stop="";this.event("resumed");return true;
+    }
+    fail(reason) {
+      if(!this.alert) {this.alert=reason;this.event(reason);}
+      this.speed=0;
+    }
+    setFault(name,value) {
+      if(!Object.hasOwn(this.faults,name) || this.faults[name]===value) return;
+      this.faults[name]=value;this.event(value?"inject":"clear",{fault:name});
+      if(name==="low" && value) this.battery=15;
+      if(name==="low" && !value && this.atDock) this.battery=96;
+      if(name==="closure") {
+        if(this.phase==="ready") this.plan();
+        else if(this.phase==="drive") {
+          if(this.path.length && isBlocked(this.pos,this.path[0])) this.plan();
+          this.replan=true;
+        }
+      }
+      if(name==="hot" && value && this.loaded && this.job.cold) this.sample();
+      if(name==="low" && value && !this.atDock) this.fail("low_power");
+    }
+    sample() {
+      if(this.faults.hot) this.temp=10;
+      this.samples.push({at:this.elapsed,celsius:+this.temp.toFixed(3)});
+      if(!Number.isFinite(this.temp) || this.temp<2 || this.temp>8) this.fail("quarantine");
+    }
+    waitFor(reason) {
+      if(reason!==this.hold) {
+        this.hold=reason;this.event(reason || "clear_path");
+      }
+      if(reason) this.speed=0;
+    }
+    arrive() {
+      this.speed=0;
+      if(this.needsLift) {
+        this.booking=this.lift.reserve(this.floor,stations[this.target][0],this.elapsed);
+        if(this.booking?.from!==this.floor || this.booking?.to!==stations[this.target][0])
+          return this.fail("session");
+        this.lastSeq=0;this.since=this.elapsed;
+        this.phase="call";this.event("call",{...this.booking});return;
+      }
+      if(this.leg==="pickup") {this.phase="load";this.locked=false;this.event("pickup");}
+      else if(this.leg==="delivery") {this.phase="receive";this.event("arrive");}
+      else {this.phase="complete";this.event("dock");}
+    }
+    // Move along a straight leg or rotate in place. A hard interlock inhibits all velocity.
+    move(p,limit) {
+      const d=distance(this.pos,p);
+      if(d<1e-7) {this.speed=0;return true;}
+      const yaw=Math.atan2(p.y-this.pos.y,p.x-this.pos.x), turn=angle(yaw-this.yaw);
+      if(Math.abs(turn)>1e-5) {
+        this.speed=0;this.yaw=angle(this.yaw+Math.sign(turn)*Math.min(1.2*DT,Math.abs(turn)));
+        return false;
+      }
+      this.speed=Math.min(limit,this.speed+0.45*DT,Math.sqrt(2*0.55*d));
+      const step=Math.min(this.speed*DT,d);
+      this.total+=step;
+      this.pos=pt(this.pos.x+Math.cos(yaw)*step,this.pos.y+Math.sin(yaw)*step);
+      if(d-step<1e-7){this.pos={...p};this.speed=0;return true;}
+      return false;
+    }
+    liftTick() {
+      const entry=["call","enter"].includes(this.phase);
+      const b=this.booking, floor=entry?b.from:b.to;
+      const s=this.lift.observe(this.elapsed,this.faults);
+      let reason=assess(b,s,this.elapsed,this.lastSeq,floor);
+      if(reason==="clear" && this.faults.person) reason="occupied";
+      if(this.elapsed-this.since>60) return this.fail("timeout");
+      if(reason==="stale" || reason==="session" || reason==="service" || reason==="floor")
+        return this.fail(s?reason:"offline");
+      this.lastSeq=s.seq;
+      if(reason!=="clear") {
+        if(["enter","exit"].includes(this.phase)) return this.fail("threshold");
+        this.waitFor(reason==="moving"?"":reason);
+        return;
+      }
+      this.waitFor("");
+      if(this.phase==="call") {this.phase="enter";this.event("enter");}
+      if(this.phase==="ride") {
+        this.floor=b.to; this.phase="exit";this.event("verified",{car:b.car});
+      }
+      if(this.phase==="enter" && this.move(car,0.20)) {
+        this.lift.board(b.trip,this.elapsed);this.phase="ride";this.since=this.elapsed;this.event("ride");
+      } else if(this.phase==="exit" && this.move(lobby,0.20)) {
+        this.lift.release(b.trip,this.elapsed);this.booking=null;this.crossings++;
+        this.event("exit");this.phase="drive";this.plan();
+      }
+    }
+    tick() {
+      if(this.atDock || this.alert) return;
+      this.elapsed=++this.ticks/20;
+      this.battery=Math.max(0,this.battery-DT*(0.002+0.025*this.speed));
+      if(this.battery<=15) return this.fail("low_power");
+      if(this.loaded && this.job.cold) {
+        this.temp+=(22-this.temp)*0.00008*DT;
+        if(this.ticks%20===0 || this.temp>8) this.sample();
+      }
+      if(this.alert || this.stop) return;
+      if((this.phase==="drive" || this.booking) && !this.locked) return this.fail("unlatched");
+      if(this.booking) return this.liftTick();
+      if(this.phase!=="drive") return;
+      const closed=this.faults.closure && this.pos.y===8 && this.pos.x>15 && this.pos.x<21;
+      this.waitFor(this.faults.person?"person":closed?"blocked":"");
+      if(this.hold) return;
+      if(!this.path.length) return this.arrive();
+      const next=this.path[0];
+      const crowd=next.y===13 && this.floor===1 && Math.min(this.pos.x,next.x)<=15;
+      if(this.move(next,crowd?Math.min(0.30,this.maxSpeed):this.maxSpeed)) {
+        this.path.shift(); if(this.replan){this.plan();this.event("rerouted");}
+        if(!this.path.length) this.arrive();
+      }
+    }
+    report() {
+      return {simulation:true, route:this.job, phase:this.phase, leg:this.leg, elapsed:this.elapsed,
+        receipt:this.receipt??null, distanceM:+this.total.toFixed(2), floor:this.floor,
+        locked:this.locked, delivered:this.delivered, batteryPct:+this.battery.toFixed(2),
+        fault:this.alert, stop:this.stop, hold:this.hold, events:this.events, temperature:this.samples,
+        lift:this.lift.log};
+    }
+  }
+  const api={Run,route,position,stations,jobs,lobby,car,DT,PIN};
+  if(typeof module!=="undefined") module.exports=api;
+  else root.Ward=api;
+})(globalThis);
+
+</script><script>
+"use strict";
+const FloorPlan = (() => {
+  const {stations,route,lobby,position,car}=Ward;
+  const plan=document.getElementById("plan");
+  const xy=p=>[p.x*24,p.y*24];
+  const line=points=>points.map(xy).join(" ");
+  const tag=(x,y,body,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot})">${body}</g>`;
+  const box=(x,y,w,h,r,fill,stroke="none",sw=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const circle=(x,y,r,fill,stroke="none",sw=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const text=(x,y,s,size=16,color="#365663",weight=610)=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" text-anchor="middle" fill="${color}">${s}</text>`;
+  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join("");
+  const plant=(x,y)=>tag(x,y,circle(1,3,11,"#b9ccd0")+circle(0,0,10,"white")+repeat(5,i=>tag(0,0,`<ellipse cy="-5" rx="4" ry="8" fill="${i%2?"#72b294":"#8cc9ac"}"/>`,i*72))+circle(0,0,4,"#539978"));
+  const chair=(x,y,rot=0)=>tag(x,y,box(-9,-9,18,18,4,"#a8c3cc")+box(-7,-8,14,14,3,"#d6e4e9")+box(-9,-9,18,4,2,"#91b0bc"),rot);
+  const bed=(x,y)=>tag(x,y,box(-15,-31,31,65,6,"#aec5d0")+box(-15,-33,30,64,5,"#fff","#b1c9d1",1.5)+box(-11,-28,22,11,4,"#edf5f6","#d3e1e7")+box(-14,-10,28,38,3,"#bddbe3")+box(-14,-10,28,5,1,"#a7c9d6"));
+  const cabinet=(x,y,n,rot=0)=>tag(x,y,repeat(n,i=>box(17*i,0,17,22,2,"#fff","#bdd1d7",1.5)+box(4+17*i,16,9,2,1,"#bbd0d7")),rot);
+  const symbols={
+    pharmacy:"M-9 -3h6v-6h6v6h6v6H3v6h-6V3h-6Z",
+    lab:"M-5 -10H5M-3 -9V-2L-9 8Q-10 10-7 10H7Q10 10 9 8L3 -2V-9M-5 2H5",
+    opd:"M-9 -9V-4a6 6 0 0 0 12 0V-9M-3 2v3a5 5 0 0 0 10 0V1M-9 -9h2m8 0h2M5 -1a2 2 0 1 1 4 0a2 2 0 1 1-4 0",
+    dock:"M1 -10-7 2H0L-1 10 7-2H0Z",
+    store:"M0 -10 10 -5V6L0 11 -10 6V-5ZM-10 -5 0 0 10 -5M0 0V10M-5 -7 5 -2",
+    ward:"M-10 -8V9M-10 5H10V9M-10 0H-3V5M-3 -3H6Q10 -3 10 1V5",
+    lift:"M-5 7V-7M-9 -3L-5 -7 -1 -3M5 -7V7M1 3L5 7 9 3"
+  };
+  function room(x1,x2,top,id,r) {
+    const y=top?26:346,w=x2-x1,h=top?132:102;
+    const x=id==="lift"?744:stations[id][1]*24;
+    const label=id==="lift"?"Lift A":stations[id][3];
+    const color=r.job.from===id?"#007966":r.job.to===id?"#535dab":"#496877";
+    const paint=r.job.from===id?"#dff5ed":r.job.to===id?"#eceffd":id==="lift"?"#dbe5ec":"#eaf1f4";
+    let body=box(x1,y+4,w,h,9,"#9eb6be")+box(x1,y,w,h,9,paint,"#abc1c9",3);
+    const door=top?y+h:y;
+    body+=box(x-23,door-4,46,11,0,"#fff");
+    body+=box(x-23,door-1,46,2,0,"#d6e6e8");
+    const mid=x1+w/2,cy=y+(id==="lift"?40:top?62:47);
+    if(id==="lift"){
+      body+=box(x1+13,y+12,w-26,100,6,"#f8fcfd","#a7bfca",2)+box(x1+12,y+113,w-24,6,2,"#879faa");
+    }else if(id==="ward"||id==="wardB"){
+      body+=bed(x1+32,cy+2)+bed(x2-32,cy+2);
+    }else if(id==="opd"){
+      body+=repeat(3,i=>chair(x1+23,cy-21+i*24,-90))+bed(x2-29,cy+3);
+    }else if(id==="dock"){
+      body+=box(x-30,398,60,38,6,"#fff","#b3c9d0",2)+box(x-26,426,52,6,2,"#9fbac3");
+    }else{
+      body+=cabinet(x1+13,y+12,top?5:3)+cabinet(x2-12,y+12,top?5:3,90);
+      body+=top?plant(x1+25,y+h-26):chair(x1+24,cy+15,-90);
+      if(id==="pharmacy")body+=cabinet(x1+12,y+80,2,-90);
+      if(id==="lab")body+=box(x1+12,y+h-72,24,32,4,"white","#b6cbd2")+circle(x1+24,y+h-56,8,"#d4e8ed");
+    }
+    const symbol=({nurses:"pharmacy",care:"opd",wardB:"ward"})[id]||id;
+    body+=tag(mid,cy-10,`<path d="${symbols[symbol]}" stroke="${color}" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`)+text(mid,cy+18,label,16,color);
+    return body;
+  }
+  function bg(f,r){
+    const rooms=f===1?["pharmacy","lab","lift","dock","opd","store"]:["ward","nurses","lift",null,"wardB","care"];
+    const walls=box(26,28,860,422,10,"#abc3cc")+box(26,24,860,422,10,"#fff","#92aeb8",4);
+    let s=walls+room(27,334,true,rooms[0],r)+room(343,651,true,rooms[1],r)+room(660,829,true,"lift",r);
+    s+=room(196,448,false,rooms[4],r)+room(457,734,false,rooms[5],r);
+    if(f===1)s+=room(27,187,false,"dock",r);
+    else s+=box(27,347,160,99,9,"#e9f0f4","#b1c7ce",3)+text(108,403,"Staff room",15);
+    for(const [a,b] of [[132,322],[396,584],[664,778]]){
+      s+=box(a,231,b-a,43,8,"#bed2d9")+box(a,228,b-a,42,8,"#e4eef1","#b0c5cf",2);
+      const count=Math.floor((b-a-30)/23);
+      s+=repeat(count,i=>chair(a+19+i*23,249,180));
+      s+=plant(b-16,248);
+    }
+    s+=plant(53,244)+plant(853,299)+plant(852,135)+plant(762,419);
+    s+=tag(856,63,'<path d="M0 -12L7 8L0 4L-7 8Z" fill="#63808c"/>'+text(0,25,"N",12));
+    s+=box(794,417,72,2,0,"#648390")+box(794,414,2,7,0,"#648390")+box(864,414,2,7,0,"#648390")+text(830,408,"3 m",12,"#648390");
+    return s;
+  }
+  function marker(p,letter,color) {
+    const [x,y]=xy(p);
+    return tag(x,y,circle(0,1,15,"#12385230")+circle(0,0,14,color,"white",2.5)+text(0,5,letter,14,"white",700));
+  }
+  function preview(r,f){
+    const sections=[];
+    function add(level,points) {if(f===level&&points.length>1)sections.push(points);}
+    function journey(id1,id2) {
+      const a=stations[id1][0],b=stations[id2][0],p=position(id1),q=position(id2);
+      if(a===b)add(a,[p,...route(a,p,q,r.faults.closure)]);
+      else {
+        add(a,[p,...route(a,p,lobby,r.faults.closure),car]);
+        add(b,[car,lobby,...route(b,lobby,q,r.faults.closure)]);
+      }
+    }
+    if(r.phase==="ready"||r.phase==="load")journey(r.job.from,r.job.to);
+    if(r.phase==="drive"||r.phase==="ready"){
+      add(r.floor,[r.pos,...r.path,...(r.needsLift?[car]:[])]);
+      if(r.needsLift)add(stations[r.target][0],[car,lobby,...route(stations[r.target][0],lobby,position(r.target),r.faults.closure)]);
+    }
+    if(r.booking){
+      const b=r.booking;
+      if(r.phase==="enter"||r.phase==="call")add(b.from,[r.pos,car]);
+      add(b.to,[r.phase==="exit"?r.pos:car,lobby,...route(b.to,lobby,position(r.target),r.faults.closure)]);
+    }
+    return sections.map(points=>`<polyline points="${line(points)}" fill="none" stroke="#c4eee4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${line(points)}" stroke-width="3.5" fill="none" stroke="#00866d" stroke-dasharray="7 8" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+  }
+  let key="", cache="", last="";
+  function draw(r,f){
+    const [x,y]=xy(r.pos);
+    const next=[r.index,f].join();
+    const signature=[next,x,y,r.phase,r.yaw,r.alert,r.hold,r.stop,...Object.values(r.faults)].join();
+    if(last===signature)return;
+    last=signature;
+    if(next!==key){cache=bg(f,r);key=next;plan.innerHTML=cache+'<g id="paths"/>';}
+    let s=preview(r,f);
+    if(r.faults.closure)s+=tag(435,192,box(-42,-13,84,26,6,"#fff3df","#d07d1c")+text(0,5,"Closed",14,"#995418"));
+    for(const [id,c,color] of [[r.job.from,"A","#007e6d"],[r.job.to,"B","#5362b0"]])
+      if(stations[id][0]===f)s+=marker(position(id),c,color);
+    if(r.faults.busy || r.faults.door || r.faults.offline)s+=tag(744,154,box(-48,-12,96,24,4,"#fdf0dc","#d68a27")+text(0,4,r.faults.offline?"Offline":r.faults.busy?"Occupied":"Door shut",13,"#955318"));
+    if(r.floor===f){
+      const color=r.halted?"#bf4036":"#047760";
+      if(r.faults.person) s+=tag(x+40*Math.cos(r.yaw),y+40*Math.sin(r.yaw),circle(0,0,15,"#ffebca")+circle(0,-5,4,"#ae6017")+box(-7,0,14,8,4,"#ae6017"));
+      s+=tag(x,y,circle(0,0,31,color+"18",color+"55",1.5)+circle(0,0,23,color+"26")+circle(0,0,17,color,"white",3)
+        +'<path d="M-7 -8 L10 0 -7 8 -4 0Z" fill="white"/>',r.yaw*180/Math.PI);
+    }
+    document.getElementById("paths").innerHTML=s;
+  }
+  return {draw};
+})();
+
+</script><script>
+"use strict";
+const $ = id=>document.getElementById(id);
+const {Run,stations,jobs,DT,PIN}=Ward;
+const icons={
+ download:"M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4",stop:"M8 2h8l6 6v8l-6 6H8l-6-6V8ZM9 9h6v6H9Z",
+ clock:"M21 12A9 9 0 1 1 3 12a9 9 0 0 1 18 0M12 7v5l3 2",
+ pause:"M9 6v12M15 6v12",play:"M6 4v16l13-8z",reset:"M3 4v6h6M3 10a9 9 0 1 1 2 8",
+ layers:"m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
+ locate:"M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 1v5m0 12v5M1 12h5m12 0h5M11 12h2",
+ battery:"M2 6h17v12H2zM22 10v4M5 9h11v6H5Z",
+ box:"m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7 5l9 5",
+ sliders:"M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+ activity:"M1 12h6l3-9 4 18 3-9h6",send:"M3 3l18 8-18 10 3-9zm3 9 15-1",
+ lock:"M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 15v2",
+ open:"M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0M12 15v2",
+ person:"M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2c0-8 16-8 16 0v2",
+ closure:"M3 7h18v8H3ZM6 15v5m12-5v5M4 13l6-6m0 8 8-8m-2 8 5-5",
+ busy:"M3 2h18v20H3ZM9 17V7l-3 3m9-3v10l3-3",door:"M3 21V3h18v18M12 3v18M8 11v3m8-3v3",
+ offline:"M2 2l20 20M2 9l2-1m4-3q7-2 14 4M5 13q3-2 5-2m4 0 5 2M9 17q3-2 6 0M12 21h.01",
+ wrong:"M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5m5-6 5 5m0-5-5 5",
+ hot:"M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M12 9v9M18 5h3m-3 4h2",low:"M2 6h17v12H2zM22 10v4M6 10v4"
+};
+const icon=name=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
+document.querySelectorAll("[data-icon]").forEach(el=>el.outerHTML=icon(el.dataset.icon));
+const conditions={person:"Person ahead",closure:"Closed aisle",busy:"Lift occupied",door:"Door blocked",offline:"Lift offline",wrong:"Wrong floor",hot:"Warm cargo",low:"Low battery"};
+const titles=["Pharmacy → Ward A","OPD → Laboratory","Store → Nurses’ station","Ward B → Laboratory","Pharmacy → OPD","Nurses’ station → Treatment"];
+const phases={ready:"At dock",load:"At pickup",call:"Calling lift",enter:"Boarding",ride:"In lift",exit:"Exiting lift",receive:"At drop-off",close:"Delivered",complete:"Docked"};
+const events={
+  dispatch:"Dispatched to pickup",pickup:"At pickup station",sealed:"Sender locked cargo",call:"Lift requested",
+  enter:"Car verified · boarding",ride:"Boarded · lift travelling",verified:"Floor verified · exiting",exit:"Clear of lift · booking released",
+  arrive:"At receiver · awaiting PIN",denied:"Invalid PIN",released:"Receiver verified · lid opened",return:"Lid secured · returning",
+  dock:"Back at charging dock",rerouted:"Recalculated route",charge_required:"Charge before dispatch",clear_path:"Path clear",
+  estop:"Emergency stop latched",rearmed:"Stop reset · resume required",resumed:"Operator resumed",person:"Yielding to person",blocked:"Aisle blocked · waiting",
+  occupied:"Waiting for clear car",door:"Waiting for open door",session:"Booking mismatch",stale:"Stale lift information",service:"Lift unavailable",
+  floor:"Floor signals disagree",threshold:"Clearance lost at doorway",timeout:"Lift request timed out",offline:"Lift connection lost",
+  low_power:"Low battery · assistance needed",quarantine:"Cargo quarantined",locked_out:"Three invalid PIN attempts",unlatched:"Lid unsecured"
+};
+const fmt=seconds=>[Math.floor(seconds/60),Math.floor(seconds%60)].map(i=>String(i).padStart(2,"0")).join(":");
+const show=(name,v)=>{if($(name).textContent!==v)$(name).textContent=v;};
+let run,rate=12,paused=false,view=1,follow=true,previous,credit=0,logCount=-1,staffTime=0,lastPhase,action;
+$("task").innerHTML=titles.map((name,i)=>`<option value="${i}">${name}</option>`).join("");
+$("conditions").innerHTML=Object.entries(conditions).map(([k,v])=>`<button data-test="${k}" aria-pressed="false">${icon(k)}${v}</button>`).join("");
+function setPause(value){
+  paused=value;$("pause").innerHTML=icon(value?"play":"pause");
+  $("pause").title=value?"Continue simulation":"Pause simulation";
+  $("pause").setAttribute("aria-label",$("pause").title);
+}
+function reset(index,keep=false){
+  const faults=run?.faults;
+  run=new Run(index);
+  if(keep) for(const k in faults) if(faults[k])run.setFault(k,true);
+  $("task").value=index;view=1;follow=true;logCount=-1;staffTime=0;credit=0;lastPhase=null;
+  $("pinform").reset();setPause(false);
+  show("source",stations[run.job.from][3]);show("dest",stations[run.job.to][3]);
+  show("sl","L"+stations[run.job.from][0]);show("dl","L"+stations[run.job.to][0]);
+  show("cargo",run.job.cargo+" · demo");render();
+}
+function control(){
+  const r=run,p=r.phase;
+  let label="",hint="",disabled=false,symbol="";
+  action=null;
+  if(r.alert) {
+    label="Reset simulation";symbol="reset";action=()=>reset(r.index);
+    hint=(events[r.alert]||r.alert)+". Run ended. Export the log before resetting.";
+  } else if(r.stop==="estop") {
+    label="Reset stop";action=()=>r.rearm();hint="All motion inhibited. Resetting the stop leaves motion paused.";
+  } else if(r.stop==="rearmed"){
+    label="Resume mission";action=()=>r.resume();hint="Check the area before resuming.";
+  } else if(paused){
+    label="Continue simulation";symbol="play";action=()=>setPause(false);
+  } else if(r.hold) {
+    label="Waiting";disabled=true;hint=events[r.hold]+". Clear the condition to continue.";
+  } else if(p==="ready"){
+    label="Dispatch robot";symbol="send";action=()=>r.dispatch();
+    hint=stations[r.job.from][0]===2||stations[r.job.to][0]===2?"Includes two lift rides and return to dock.":"Single-floor trip with return to dock.";
+    if(r.battery<30){disabled=true;hint="Insufficient charge. Clear low battery before dispatch.";}
+  } else if(p==="complete") {
+    label="New delivery";action=()=>reset(r.index);hint="Received at "+fmt(r.receipt)+" · Docked at "+fmt(r.elapsed)+".";
+  } else if(p==="load"){
+    label="Load & lock";symbol="lock";hint="Place the dummy load in the box and confirm the latch.";action=()=>r.lock();
+  } else if(p==="receive"){
+    hint=(r.tries?"Incorrect PIN. ":"")+"Use demo PIN "+PIN+" at "+stations[r.job.to][3]+".";
+  } else if(p==="close"){
+    label="Close lid & return";action=()=>r.close();hint="Remove the dummy load and secure the empty box.";
+  } else {
+    label="Mission in progress";disabled=true;
+    hint=(r.booking?"Lift A · L"+r.booking.from+" → L"+r.booking.to:"Next stop · "+stations[r.target][3]);
+  }
+  if($("auto").checked && ["load","receive","close"].includes(p) && !r.halted && !paused)
+    hint="Simulating a staff confirmation…";
+  show("hint",hint);$("hint").classList.toggle("warn",r.halted);
+  $("pinform").hidden=!!label;$("go").hidden=!label;$("go").disabled=disabled;
+  const el=$("go");
+  if(el.textContent!==label)el.innerHTML=(symbol?icon(symbol):"")+label;
+}
+function render(){
+  const r=run,p=r.phase;
+  if(follow)view=r.floor;
+  $("follow").setAttribute("aria-pressed",follow);
+  Array.from($("floors").children).forEach((b,i)=>b.setAttribute("aria-pressed",view===i+1));
+  $("task").disabled=!r.atDock||!!r.stop;
+  for(const b of $("conditions").children)b.setAttribute("aria-pressed",r.faults[b.dataset.test]);
+  show("status",r.alert?"Assistance needed":r.stop?"Stopped":r.hold?"Waiting":paused?"Paused":phases[p]||({pickup:"To pickup",delivery:"Delivering",return:"Returning"})[r.leg]);
+  show("level","Level "+r.floor);show("power",Math.floor(r.battery)+"%");show("clock",fmt(r.elapsed));
+  show("velocity",r.speed.toFixed(2)+" m/s");show("distance",r.total.toFixed(1)+" m");
+  show("lift",r.faults.offline?"Offline":r.booking?(r.alert?"Stopped":r.hold?"Waiting":({call:"Called",enter:"Boarding",ride:"Moving",exit:"Exiting"})[p]):"Standby");
+  show("temp",r.temp===null?(r.job.cold?"Ready":"—"):r.temp.toFixed(1)+" °C");
+  const state=r.locked?"Locked":"Open";
+  if($("latch").textContent!==state)$("latch").innerHTML=icon(r.locked?"lock":"open")+state;
+  if(logCount!==r.events.length) {
+    logCount=r.events.length;show("count",logCount+" EVENT"+(logCount===1?"":"S"));
+    const rows=r.events.slice().reverse().map(e=>[e.at,e.fault?conditions[e.fault]+(e.type==="inject"?" enabled":" cleared"):events[e.type]||e.type]);
+    if(!rows.length)rows.push([0,"Ready for dispatch"]);
+    $("history").innerHTML=rows.map(([t,s])=>`<li><time>${fmt(t)}</time><span>${s}</span></li>`).join("");
+    $("history").scrollTop=0;
+  }
+  const step=p==="ready"?-1:p==="complete"?4:p==="close"?3:p==="receive"?2:r.leg==="return"?3:r.loaded?1:0;
+  document.querySelectorAll(".steps span").forEach((el,i)=>{
+    el.className=i<step?"past":i===step?"current":"";
+  });
+  control();FloorPlan.draw(r,view);
+}
+$("task").onchange=e=>reset(+e.target.value,true);
+$("pause").onclick=()=>{setPause(!paused);render();};
+$("reset").onclick=()=>reset(run.index);
+$("estop").onclick=()=>{run.emergency();render();};
+$("go").onclick=()=>{if(action)action();render();};
+$("pinform").onsubmit=e=>{e.preventDefault();run.receive(e.target.elements[0].value);e.target.reset();render();};
+$("follow").onclick=()=>{follow=!follow;render();};
+$("auto").onchange=()=>{staffTime=0;render();};
+Array.from($("floors").children).forEach((b,i)=>b.onclick=()=>{follow=false;view=i+1;render();});
+for(const b of $("speed").children)b.onclick=()=>{
+  rate=parseInt(b.textContent,10);
+  for(const o of $("speed").children)o.setAttribute("aria-pressed",o===b);
+};
+for(const b of $("conditions").children)b.onclick=()=>{
+  const k=b.dataset.test;run.setFault(k,!run.faults[k]);render();
+};
+$("clear").onclick=()=>{for(const k in run.faults)run.setFault(k,false);render();};
+$("export").onclick=()=>{
+  const a=document.createElement("a");a.download="aric-sim-"+Date.now()+".json";
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(run.report(),null,2)],{type:"application/json"}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+function frame(now){
+  const dt=Math.min((now-(previous??now))/1000,0.25); previous=now;
+  if(!paused && !run.atDock && !run.alert && !document.hidden){
+    credit+=dt*rate;
+    while(credit>=DT){
+      credit-=DT;run.tick();
+      if(run.phase!==lastPhase){lastPhase=run.phase;staffTime=0;}
+      if($("auto").checked&&!run.halted&&(staffTime+=DT)>=4){
+        if(run.phase==="load")run.lock();
+        else if(run.phase==="receive")run.receive(PIN);
+        else if(run.phase==="close")run.close();
+      }
+    }
+    render();
+  }
+  requestAnimationFrame(frame);
+}
+reset(0);requestAnimationFrame(frame);
+
+</script>
+<script>
+// Planned totals per row in THB. The original Pi price includes the cooler and card.
+const budgets = [
+  ["Drive donor",5000,5000,5000,"New matched motors, controller, pack and charger. Verify exact board, protections and recalls first."],
+  ["Raspberry Pi 5",3500,6390,3980,"Original bundle. Revised prices use 8 GB for full and 4 GB for lab. Benchmark before ordering."],
+  ["Active cooler",0,230,230,"WaveShare BO-PI5-HAC listing."],
+  ["Storage",0,450,450,"High-endurance microSD and spare image. Allowance."],
+  ["2D LiDAR",3000,2895,2895,"YDLIDAR X2 kit listing. Verify USB adapter and ROS driver. Navigation only."],
+  ["USB camera",800,800,0,"Deferred in lab. Test with props and a spotter."],
+  ["Cargo shell",4000,4000,2200,"Lab uses a simple hard case and restraints. Full version needs dimensional and cleaning tests."],
+  ["Lock & feedback",600,700,700,"Latch, ESP32 and lid switches. Test independent confirmation."],
+  ["Cold insert",800,800,0,"Deferred. Lab uses synthetic temperatures. Qualification is additional."],
+  ["Touchscreen",1500,1500,0,"Lab reuses an existing phone or tablet."],
+  ["Stop & electrical",1500,2700,2700,"Stop switch, power isolation, regulated rails, fuses and harness. Engineering review required."],
+  ["Floor cue & audio",300,300,300,"Barometer is advisory. Use an independent landing marker."],
+  ["Base hardware",0,1400,1400,"Supports, adapter plate, brackets and guards. Quote after fit test."],
+  ["Drive supervision",0,900,900,"Separate motion watchdog, enable interface and feedback. Lab allowance only."],
+  ["Contact bumper",0,900,900,"Low perimeter contact detection. No safety rating assumed."]
+];
+function totals(column) {
+  const parts=budgets.reduce((sum,r)=>sum+r[column],0);
+  const reserve=column===1?3200:Math.ceil(parts*.15);
+  return {parts,reserve,total:parts+reserve};
+}
+if (typeof module!=="undefined") module.exports={budgets,totals};
+
+</script><script>
+"use strict";
+(() => {
+  const dialog=$("planner");
+  let active=3, wasPaused=false;
+  function redraw(){
+    const f=n=>"฿"+n.toLocaleString("en-US");
+    const values=Array.from(dialog.querySelectorAll("input"),i=>i.valueAsNumber);
+    const valid=values.every(n=>Number.isInteger(n)&&n>=0&&n<=10000000);
+    const parts=values.reduce((a,b)=>a+b,0);
+    const reserve=active===1?3200:Math.ceil(parts*.15);
+    const cost=parts+reserve, margin=25000-cost;
+    show("parts",valid?f(parts):"—");show("reserve",valid?f(reserve):"—");show("total",valid?f(cost):"—");
+    show("margin",valid?(f(Math.abs(margin))+(margin>=0?" left":" over cap")):"Use whole baht amounts");
+    $("margin").className=valid&&margin>=0?"":"warn";
+    $("savecost").disabled=!valid;
+  }
+  function choose(){
+    active=+$("build").value;
+    $("prices").innerHTML=budgets.map(r=>`<tr><td>${r[0]}</td><td><input aria-label="${r[0]} THB" type="number" value="${r[active]}" min="0" max="10000000" step="1"></td><td>${r[4]}</td></tr>`).join("");
+    show("basis",["","ARIC’s published scope with fixed ฿3,200 reserve. Zero lines were bundled or unspecified.","8 GB reprice with chassis, power and bumper allowances, plus 15% reserve.","4 GB lab base with an existing tablet. Camera, separate screen and cold hardware deferred. Includes 15% reserve."][active]);
+    redraw();
+  }
+  $("openplan").onclick=()=>{
+    wasPaused=paused;setPause(true);render();dialog.showModal();
+  };
+  dialog.onclose=()=>{setPause(wasPaused);render();};
+  $("dismiss").onclick=()=>dialog.close();
+  $("prices").oninput=redraw;$("build").onchange=choose;$("defaults").onclick=choose;
+  $("savecost").onclick=()=>{
+    const rows=Array.from(dialog.querySelectorAll("input"),(el,i)=>[budgets[i][0],el.valueAsNumber]);
+    const sum=rows.reduce((a,r)=>a+r[1],0),reserve=active===1?3200:Math.ceil(sum*.15);
+    const data=[["Budget case",$("build").selectedOptions[0].text],["Component","THB"],...rows,["Contingency",reserve],["Total",sum+reserve],["Cap remaining",25000-sum-reserve]].map(row=>row.join(",")).join("\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/csv"}));a.download="aric-costs.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  };
+  choose();
+})();
+
+</script>
+</body></html>

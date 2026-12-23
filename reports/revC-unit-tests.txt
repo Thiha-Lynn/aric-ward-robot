@@ -1,0 +1,28 @@
+test_contract_matches_http (test_lift.ElevatorTest.test_contract_matches_http) ... ok
+test_cycle (test_lift.ElevatorTest.test_cycle) ... ok
+test_door_busy (test_lift.ElevatorTest.test_door_busy) ... ok
+test_duplicates (test_lift.ElevatorTest.test_duplicates) ... ok
+test_failures (test_lift.ElevatorTest.test_failures) ... ok
+test_fixture_requires_known_geometry (test_lift.ElevatorTest.test_fixture_requires_known_geometry) ... ok
+test_lost_reservation_reply (test_lift.ElevatorTest.test_lost_reservation_reply) ... ok
+test_missing_data (test_lift.ElevatorTest.test_missing_data) ... ok
+test_sill_guard (test_lift.ElevatorTest.test_sill_guard) ... ok
+test_wrong_floor (test_lift.ElevatorTest.test_wrong_floor) ... ok
+test_geometry_agrees (test_revision.Revision.test_geometry_agrees) ... ok
+test_sensing (test_revision.Revision.test_sensing) ... ok
+test_threshold (test_revision.Revision.test_threshold) ... ok
+test_cost_bounds (test_revision_c.RevisionC.test_cost_bounds) ... ok
+test_mission_sequence (test_revision_c.RevisionC.test_mission_sequence) ... ok
+test_no_rolling_origin (test_revision_c.RevisionC.test_no_rolling_origin) ... ok
+test_physical_scene (test_revision_c.RevisionC.test_physical_scene) ... ok
+test_spatial_support (test_revision_c.RevisionC.test_spatial_support) ... ok
+test_tread_and_control (test_revision_c.RevisionC.test_tread_and_control) ... ok
+test_map (test_scene.GeometryTest.test_map) ... ok
+test_scans (test_scene.GeometryTest.test_scans) ... ok
+test_scene_source (test_scene.GeometryTest.test_scene_source) ... ok
+test_wheels (test_scene.GeometryTest.test_wheels) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.191s
+
+OK

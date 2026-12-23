@@ -1,0 +1,50 @@
+<mujoco model="ARIC concept, SI units, 6.5 inch drive">
+  <compiler angle="radian" />
+  <option timestep="0.002" cone="elliptic" iterations="40" />
+  <default>
+    <geom solref="0.008 1" solimp="0.94 0.99 0.001" friction="0.7 0.003 0.0001" condim="3" />
+    <default class="drive">
+      <geom type="cylinder" size=".11 .024" euler="1.5707963 0 0" mass="2" rgba=".10 .16 .20 1" priority="1" />
+      <joint type="hinge" axis="0 1 0" damping=".02" armature=".005" />
+    </default>
+    <default class="support">
+      <geom type="sphere" size=".035" mass=".35" friction=".008 .0001 .0001" priority="1" rgba=".2 .25 .3 1" />
+    </default>
+  </default>
+  <worldbody>
+    <light pos="0 0 6" />
+    <geom name="ground" type="plane" size="0 0 .1" rgba=".85 .92 .95 1" />
+    <body name="robot" pos="0 0 .1105">
+      <freejoint />
+      <geom name="base" type="box" pos="0 0 .046" size=".30 .167 .06" mass="11" rgba=".15 .26 .31 1" />
+      <geom name="bumper" type="box" pos="0 0 .137" size=".30 .225 .018" mass="1" rgba=".22 .39 .42 1" />
+      <geom name="box" type="box" pos="0 0 .36" size=".267 .195 .2" mass="4" rgba=".97 .99 .99 1" />
+      <geom name="trim" type="box" pos="0 0 .517" size=".268 .196 .018" mass=".2" rgba="0 .51 .45 1" />
+      <geom name="lidar" type="cylinder" pos=".175 0 .64" size=".055 .032" mass=".3" rgba=".1 .2 .3 1" />
+      <geom name="screen" type="box" pos="-.28 0 .437" euler="0 0 0" size=".015 .092 .064" mass=".5" rgba=".1 .2 .3 1" />
+      <geom name="cargo" type="box" pos="0 0 .35" size=".20 .13 .12" mass="2" contype="0" conaffinity="0" rgba="0 0 0 0" />
+      <body name="L0" pos="0.14 0.199 0">
+        <joint name="L0" class="drive" />
+        <geom name="wheelL0" class="drive" />
+      </body>
+      <body name="R0" pos="0.14 -0.199 0">
+        <joint name="R0" class="drive" />
+        <geom name="wheelR0" class="drive" />
+      </body>
+      <body name="L1" pos="-0.14 0.199 0">
+        <joint name="L1" class="drive" />
+        <geom name="wheelL1" class="drive" />
+      </body>
+      <body name="R1" pos="-0.14 -0.199 0">
+        <joint name="R1" class="drive" />
+        <geom name="wheelR1" class="drive" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motorL0" joint="L0" kv="3" forcerange="-6 6" ctrlrange="-8 8" />
+    <velocity name="motorR0" joint="R0" kv="3" forcerange="-6 6" ctrlrange="-8 8" />
+    <velocity name="motorL1" joint="L1" kv="3" forcerange="-6 6" ctrlrange="-8 8" />
+    <velocity name="motorR1" joint="R1" kv="3" forcerange="-6 6" ctrlrange="-8 8" />
+  </actuator>
+</mujoco>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARIC · Simulation records</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f5;color:#153441;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{background:#102f3d;color:white}header>div,main{width:94%;margin:auto;max-width:1270px}header>div,.line,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header>div{height:66px}header strong{font-size:21px}header strong span{color:#82e2cb}header small{color:#bee0e3}main{padding:28px 0}h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.4px}h2{font-size:19px;letter-spacing:-.5px}small,p,.muted{color:#476676}small{font-size:12px}button,select{font:inherit;padding:9px 12px;border:1px solid #c8d9de;background:white;border-radius:8px;color:#153441;max-width:100%}button{cursor:pointer}button:hover{background:#eff6fa}section,.stat{border:1px solid #cfe0e4;background:white;border-radius:15px;padding:18px;min-width:0}.stats,.grid,.pair{display:grid;gap:14px;margin:18px 0}.stats{grid-template-columns:repeat(4,1fr)}.stat{padding:14px 18px}.stat b{display:block;font-size:26px;letter-spacing:-1px}.stat:first-child{background:#0b7169;color:white}.stat:first-child small{color:#ccfff6}.grid{grid-template-columns:minmax(0,2fr) minmax(285px,1fr)}.pair{grid-template-columns:1fr 1fr}.controls{flex-wrap:nowrap;margin-top:12px}.controls input{flex:1;min-width:50px;accent-color:#0b7169}.controls button{background:#0b7169;color:white;font-weight:bold;width:86px}#map{display:block;width:100%;background:#eff5f5;border-radius:9px;margin:12px 0 8px}#plot{display:block;width:100%;height:62px}#events{overflow:auto;height:350px;margin-top:12px}#events div{padding:8px 6px;border-bottom:1px solid #e1ebeb;font-size:13px}#events .past{color:#08766c}#events .now{background:#d7f6ed;border-radius:5px;font-weight:bold}time{display:inline-block;min-width:64px}#phase{background:#e1f6f0;color:#0b7169;padding:5px 11px;border-radius:8px;font-weight:bold}#point{padding:10px 0;color:#154e60}.table{overflow:auto;margin:14px 0}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;white-space:nowrap}td,th{padding:11px;border-bottom:1px solid #dde9ec}th{font-size:12px;color:#486875;background:#f1f6f8}td:first-child,th:first-child{text-align:left}tr.active{background:#daf6ed}td button{font-size:13px;padding:5px 9px}.pair p,section>p{font-size:13px;margin-top:8px}.pair select{font-size:13px;padding:6px}.pair .line{justify-content:start;margin-top:10px}.meter{height:9px;display:flex;border-radius:6px;overflow:hidden;background:#e5edef;margin:12px 0}.meter i{background:#138477}.meter b{background:#efad57}.meter em{background:#cc5460}footer{font-size:13px;color:#486875;padding:8px}#job{font-weight:600}#fault{color:#ab323c}#jobrow{margin-top:12px}.pair strong{font-size:22px}.note{background:#fff2d9;padding:10px;border-radius:7px;font-size:13px}
+@media(max-width:850px){.stats{grid-template-columns:1fr 1fr}.grid,.pair{grid-template-columns:1fr}#events{height:200px}#jobrow{justify-content:start}.stat b{font-size:21px}.stats{gap:8px}section,.stat{padding:12px}header small{font-size:11px}#clock{font-size:13px}}
+</style>
+<header><div><strong><span>✚</span> ARIC</strong><small>Simulation records &nbsp; / &nbsp; Hospital 3D Lab</small></div></header>
+<main><div class="line"><h1>Delivery results</h1><button id="export">Save run summary ↓</button></div>
+<p id="meta"></p>
+<div class="line" id="jobrow"><select id="job" aria-label="Recorded trial"></select><span id="phase"></span></div>
+<div id="stats" class="stats"></div>
+<div class="grid"><section><div class="line"><h2>Recorded path</h2><small id="level"></small></div>
+<svg id="map" viewBox="0 0 780 402" role="img" aria-label="Robot position and recorded path on the selected floor"></svg>
+<div class="line"><small>Simulated speed · m/s</small><small id="peak"></small></div>
+<svg id="plot" viewBox="0 0 700 64" preserveAspectRatio="none"></svg>
+<div class="controls"><button id="play">Play</button><input type="range" id="scrub" aria-label="Trace time" min="0" value="0" step="1"><span id="clock"></span></div>
+</section><section><h2>Mission log</h2><div id="point"></div><p id="fault"></p><div id="events"></div><p>Drag through the samples or play at 8×. The map follows the recorded floor. Playback skips the simulated transfer between floors.</p></section></div>
+<section><h2>Compare trials</h2><div class="table"><table><thead><tr><th>Route</th><th>Outcome</th><th>Receipt s</th><th>Dock s</th><th>Travel m</th><th>Dock error cm</th><th>Transfers</th><th>Wall s</th></tr></thead><tbody id="rows"></tbody></table></div><p id="spread"></p>
+<p>Simulation time starts at dispatch. Wall time includes reset, setup and polling. Positions come from Gazebo ground truth. Dock error is the final planar distance to the goal.</p></section>
+<div class="pair" id="models"><section><h2>20 mm strip · MuJoCo</h2><p><span id="wheelName"></span> · Mechanical study with paired speeds and varying load, grip, angle and torque limits.</p>
+<div class="table"><table><thead><tr><th>Speed</th><th>Pass</th><th>Median drift</th><th>Max drift</th></tr></thead><tbody id="wheel"></tbody></table></div>
+<p>Clearance, four-wheel contact at rest, tilt under 10° and drift under 15 cm define a model pass. A real elevator gap is outside this model.</p></section>
+<section><h2>Cable vs empty floor · ray model</h2><select id="study" aria-label="Scan study"></select><div class="line">
+<select id="mm" aria-label="Diameter"></select><select id="hz" aria-label="Rate"></select><select id="noise" aria-label="Noise"></select><select id="angle" aria-label="Pitch drift"></select></div>
+<div id="counts"></div><p>Each pair uses identical range noise. The comparison pools three speeds and three cable angles. An alarm on the blank floor cannot confirm cable detection.</p></section></div>
+<footer>All values are simulated. The hardware test log is required for physical comparison. No patient data or real elevator requests are used.</footer></main>
+<script>
+const D=/*EVIDENCE*/;
+const $=id=>document.getElementById(id),names=['Pharmacy → Ward A','OPD → Laboratory','Supply store → Nurses’ station','Ward B → Laboratory','Pharmacy → OPD','Nurses’ station → Treatment'];
+const num=(n,d=2)=>n==null?'—':n.toFixed(d),trial=r=>'#'+r.run+' · '+names[r.route],end=r=>r.status==='delivered'?r.elapsed:null;
+let run,trace,playing=false,mark=0,start=0;
+$('meta').textContent=D.runs.length+' of '+D.scheduled+' runs recorded · ROS 2 / Nav2 / Gazebo · '+new Date(D.date).toLocaleString();
+D.runs.forEach((r,i)=>{
+ $('job').add(new Option(trial(r),i));let tr=$('rows').insertRow();
+ const btn=document.createElement('button');btn.textContent=trial(r);btn.onclick=()=>{select(i);$('job').scrollIntoView({block:'start'})};tr.insertCell().append(btn);
+ for(let v of [r.status,num(r.receipt,3),num(end(r),3),num(r.total),num(r.dock_error_m==null?null:r.dock_error_m*100),r.transfers,num(r.wall_s)])tr.insertCell().textContent=v;
+});
+function pause(){playing=false;$('play').textContent='Play'}
+function select(i){
+ pause();run=D.runs[i];trace=run.trace;$('job').value=i;
+ Array.from($('rows').rows).forEach((t,j)=>t.className=i===j?'active':'');
+ $('stats').innerHTML=[['Receipt',num(run.receipt,3)+' s'],['Return to dock',num(end(run),3)+' s'],['Travel',num(run.total)+' m'],['Dock error',run.dock_error_m==null?'—':num(run.dock_error_m*100)+' cm']].map(([n,v])=>'<div class="stat"><small>'+n+'</small><b>'+v+'</b></div>').join('');
+ const same=D.runs.filter(r=>r.route===run.route&&r.mode===run.mode&&end(r)!=null).map(end);
+ $('spread').textContent=same.length>1?same.length+' matching runs · Dock times span '+num(Math.min(...same),3)+'–'+num(Math.max(...same),3)+' s.':'Select a repeated route to compare its range.';
+ $('events').replaceChildren(...run.events.map(([t,m])=>{let row=document.createElement('div'),at=document.createElement('time');at.textContent=num(t)+' s';row.append(at,m);return row}));
+ $('fault').textContent=run.alert|| (run.status==='failed'?'Interrupted · inspect manifest':'');
+ $('scrub').max=Math.max(0,trace.length-1);$('play').disabled=$('scrub').disabled=trace.length<2;
+ $('peak').textContent='Sampled peak '+num(run.peak_mps,3);
+ const dur=run.elapsed||1,scale=Math.max(.6,run.peak_mps);
+ $('plot').innerHTML='<path fill="#ddf5ef" stroke="#138477" stroke-width="1.5" d="M0 63 '+trace.map(p=>'L'+(700*p[0]/dur)+' '+(62-59*p[3]/scale)).join(' ')+' L700 63Z"/><line id="cursor" y1="0" y2="64" stroke="#133442" stroke-width="2"/>';
+ draw(Math.max(0,trace.length-1));
+}
+function draw(i){
+ $('scrub').value=i;
+ if(!trace.length){for(const id of ['map','phase','point','clock','level'])$(id).textContent='';return;}
+ const [t,x,y,v,m,f,,wall,phase,locked]=trace[i],xx=x=>10+x*20,yy=y=>4+y*20;
+ $('phase').textContent='L'+f+' · '+phase;$('level').textContent='L'+f+(f===1?' · Outpatient':' · Inpatient');
+ $('point').textContent=num(v,3)+' m/s · '+num(m)+' m · '+(locked==='True'?'Locked':'Open')+' · X '+num(x)+' / Y '+num(y);
+ $('clock').textContent=num(t,1)+' / '+num(run.elapsed,1)+' s';$('cursor').setAttribute('x1',700*t/(run.elapsed||1));$('cursor').setAttribute('x2',700*t/(run.elapsed||1));
+ let svg=D.site.boxes.map(b=>'<rect x="'+xx(b.x-b.w/2)+'" y="'+yy(b.y-b.d/2)+'" width="'+20*b.w+'" height="'+20*b.d+'" rx="1" fill="'+(['wall','lift'].includes(b.kind)?'#789ca8':b.kind==='seats'?'#a1c4cc':'#c7dce1')+'"/>').join('');
+ let path='',active=false;
+ trace.forEach((p,j)=>{if(j>i)return;if(p[5]!==f){active=false;return}path+=(active?'L':'M')+xx(p[1])+' '+yy(p[2])+' ';active=true});
+ svg+='<path d="'+path+'" fill="none" stroke="#038975" stroke-width="4" stroke-linecap="round"/>';
+ for(const [key,[l,a,b]] of Object.entries({...D.site.stops,Lift:[f,31,4.5]})){
+   if(l!==f)continue;
+   const label=({ward:'Ward A',wardB:'Ward B',lab:'Laboratory',opd:'OPD',care:'Treatment',nurses:'Nurses',dock:'Dock',pharmacy:'Pharmacy',store:'Store'})[key]||key;
+   svg+='<circle cx="'+xx(a)+'" cy="'+yy(b)+'" r="5" fill="#193f54"/><text text-anchor="middle" x="'+xx(a)+'" y="'+yy(b+(b<10?-1:1.35))+'" font-size="16" font-weight="600" fill="#173a4c" stroke="#eff5f5" stroke-width="4" paint-order="stroke">'+label+'</text>';
+ }
+ $('map').innerHTML=svg+'<circle cx="'+xx(x)+'" cy="'+yy(y)+'" fill="#f1ad52" r="10" stroke="#163949" stroke-width="3"/>';
+ let at=-1;run.events.forEach(([t0],k)=>{if(t0<=t+.006)at=k});
+ const box=$('events');[...box.children].forEach((el,k)=>el.className=k===at?'now':k<at?'past':'');
+ if(at>=0)box.scrollTop=Math.max(0,box.children[at].offsetTop-box.children[0].offsetTop-110);
+}
+$('job').onchange=e=>select(+e.target.value);
+$('scrub').oninput=e=>{pause();draw(+e.target.value)};
+$('play').onclick=()=>{
+ if(playing)return pause();
+ if(+$('scrub').value===trace.length-1)draw(0);
+ start=trace[+$('scrub').value][0];mark=performance.now();playing=true;$('play').textContent='Pause';requestAnimationFrame(frame)
+};
+function frame(now){
+ if(!playing)return;
+ const t=start+(now-mark)*.008;let i=+$('scrub').value;
+ while(i<trace.length-1&&trace[i+1][0]<=t)i++;
+ if(i!==+$('scrub').value)draw(i);
+ if(i===trace.length-1)pause();else requestAnimationFrame(frame);
+}
+$('export').onclick=()=>{
+ const cols=['run','route','mode','status','receipt','elapsed','total','dock_error_m','transfers','peak_mps','wall_s'];
+ const a=document.createElement('a');a.download='ARIC-trials.csv';a.href=URL.createObjectURL(new Blob([[cols.join(','),...D.runs.map(r=>cols.map(k=>r[k]).join(','))].join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+$('wheelName').textContent=D.wheelName;
+D.studies.forEach(({name,rows},i)=>$('study').add(new Option(name+' · '+rows.reduce((n,r)=>n+Number(r.pairs),0).toLocaleString('en-US')+' pairs',i)));
+$('study').onchange=analyze;
+if(!D.wheels.length||!D.studies.length)$('models').hidden=true;
+for(const speed of [.15,.20]){
+ const q=D.wheels.filter(r=>r[0]===speed),d=q.map(r=>r[1]*100).sort((a,b)=>a-b);
+ if(!d.length)continue;
+ const row=$('wheel').insertRow();
+ for(const v of [num(speed)+' m/s',q.filter(r=>r[4]).length+'/'+q.length,num((d[Math.floor((d.length-1)/2)]+d[Math.floor(d.length/2)])/2)+' cm',num(d.at(-1))+' cm'])row.insertCell().textContent=v;
+}
+function analyze(){
+ if(!D.studies.length)return;
+ const sample=D.studies[+$('study').value].rows.filter(r=>+r.hz===+$('hz').value&&+r.noise_mm===+$('noise').value&&+r.diameter_mm===+$('mm').value&&+r.drift_deg===+$('angle').value);
+ const sum=k=>sample.reduce((s,r)=>s+Number(r[k]),0),n=sum('pairs'),a=sum('cable_only'),b=sum('neither'),c=n-a-b;
+ if(n)$('counts').innerHTML='<p><strong>'+a+' / '+n+'</strong> cable-only alerts</p><div class="meter"><i style="width:'+100*a/n+'%"></i><b style="width:'+100*b/n+'%"></b><em style="width:'+100*c/n+'%"></em></div><p>'+b+' missed with clear blank · '+c+' blank-floor alarms</p>';
+}
+for(const [id,values,unit] of [['mm',[10,6,8,12,20],' mm'],['hz',[20,6],' Hz'],['noise',[4,20],' mm noise'],['angle',[0,-.2,-.1,.1,.2],'° drift']]){
+ values.forEach(x=>$(id).add(new Option(x+unit,x)));$(id).onchange=analyze
+}
+select(D.runs.length-1);analyze();
+</script></html>

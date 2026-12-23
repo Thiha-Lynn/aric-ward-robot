@@ -1,0 +1,165 @@
+{
+  "backend": "Nav2 \u00b7 Gazebo",
+  "sensor": "Gazebo roof scan",
+  "phase": "complete",
+  "leg": "return",
+  "index": 0,
+  "x": 3.946973559789793,
+  "y": 14.88063414165488,
+  "yaw": 1.5034000671893548,
+  "floor": 1,
+  "locked": true,
+  "loaded": false,
+  "total": 123.94030488281676,
+  "speed": 4.8296678662174425e-06,
+  "alert": "",
+  "stop": "",
+  "hold": "",
+  "lift": "Standby",
+  "auto": true,
+  "temp": null,
+  "events": [
+    [
+      0.0,
+      "ROS and Gazebo connected"
+    ],
+    [
+      0.0,
+      "To pharmacy"
+    ],
+    [
+      2.08,
+      "Operator stop"
+    ],
+    [
+      2.38,
+      "Reset \u00b7 resume required"
+    ],
+    [
+      3.73,
+      "Resumed"
+    ],
+    [
+      4.32,
+      "person on"
+    ],
+    [
+      4.37,
+      "person"
+    ],
+    [
+      4.66,
+      "person off"
+    ],
+    [
+      4.71,
+      "Clearance restored"
+    ],
+    [
+      26.9,
+      "At pickup"
+    ],
+    [
+      28.92,
+      "Sealed \u00b7 demo sender"
+    ],
+    [
+      28.92,
+      "To lift lobby"
+    ],
+    [
+      87.7,
+      "Reserved lift A"
+    ],
+    [
+      90.74,
+      "Door held \u00b7 entering"
+    ],
+    [
+      107.81,
+      "Boarded \u00b7 awaiting verified landing"
+    ],
+    [
+      113.04,
+      "Gazebo landing confirmed"
+    ],
+    [
+      113.08,
+      "Verified L2 \u00b7 exiting"
+    ],
+    [
+      138.24,
+      "Clear of sill \u00b7 trip released"
+    ],
+    [
+      138.24,
+      "To ward"
+    ],
+    [
+      186.98,
+      "At receiver \u00b7 locked"
+    ],
+    [
+      189.01,
+      "Verified \u00b7 demo receiver"
+    ],
+    [
+      191.03,
+      "To lift lobby"
+    ],
+    [
+      249.76,
+      "Reserved lift A"
+    ],
+    [
+      252.94,
+      "Door held \u00b7 entering"
+    ],
+    [
+      270.03,
+      "Boarded \u00b7 awaiting verified landing"
+    ],
+    [
+      275.46,
+      "Gazebo landing confirmed"
+    ],
+    [
+      275.52,
+      "Verified L1 \u00b7 exiting"
+    ],
+    [
+      300.75,
+      "Clear of sill \u00b7 trip released"
+    ],
+    [
+      300.75,
+      "To dock"
+    ],
+    [
+      362.32,
+      "Returned to dock"
+    ]
+  ],
+  "elapsed": 362.316,
+  "info": "Waiting for Nav2, pose and scan",
+  "receipt": 189.014,
+  "faults": {
+    "busy": false,
+    "door": false,
+    "fire": false,
+    "hot": false,
+    "offline": false,
+    "other_car": false,
+    "person": false,
+    "sill": false,
+    "stale": false,
+    "wrong": false
+  },
+  "plans": 11,
+  "transfers": 2,
+  "nearest": 0.9697897434234619,
+  "low_min": 0.8401134610176086,
+  "profile": 0.0,
+  "sim_time": 371.518,
+  "samples": []
+}

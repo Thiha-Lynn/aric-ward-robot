@@ -1,0 +1,7 @@
+ros-jazzy-gz-sensors-vendor	0.0.7-1noble.20261026.211746
+ros-jazzy-gz-sim-vendor	0.0.13-1noble.20261030.123046
+ros-jazzy-nav2-navfn-planner	1.3.14-1noble.20261109.082103
+ros-jazzy-nav2-regulated-pure-pursuit-controller	1.3.14-1noble.20261109.082454
+ros-jazzy-navigation2	1.3.14-1noble.20261109.092250
+ros-jazzy-rclpy	7.1.13-1noble.20261105.191212
+ros-jazzy-ros-gz-bridge	1.0.25-1noble.20261105.201232

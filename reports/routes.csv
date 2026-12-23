@@ -1,0 +1,13 @@
+origin,destination,constant_payload_kg,goals_reached,motion_s,distinct_walls_touched,peak_tilt_deg,max_lateral_m,passed
+pharmacy,ward,0,30,360.1,0,0.45,0.045,True
+opd,lab,0,14,140.31,0,0.46,0.056,True
+store,nurses,0,26,311.48,0,0.45,0.056,True
+wardB,lab,0,30,360.45,0,0.45,0.056,True
+pharmacy,opd,0,12,114.58,0,0.45,0.045,True
+nurses,care,0,28,332.46,0,0.45,0.056,True
+pharmacy,ward,5,30,384.5,0,0.48,0.068,True
+opd,lab,5,14,183.3,0,0.47,0.068,True
+store,nurses,5,26,356.0,0,0.47,0.068,True
+wardB,lab,5,30,394.94,0,0.47,0.068,True
+pharmacy,opd,5,12,137.9,0,0.47,0.062,True
+nurses,care,5,28,367.03,0,0.48,0.068,True

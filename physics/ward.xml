@@ -1,0 +1,37 @@
+<mujoco model="ARIC concept, SI units, 6.5 inch drive">
+  <compiler angle="radian"/>
+  <option timestep="0.002" cone="elliptic" iterations="40"/>
+  <default>
+    <geom solref="0.008 1" solimp="0.94 0.99 0.001" friction="0.7 0.003 0.0001" condim="3"/>
+    <default class="drive">
+      <geom type="cylinder" size=".08255 .024" euler="1.5707963 0 0" mass="2" rgba=".10 .16 .20 1" priority="1"/>
+      <joint type="hinge" axis="0 1 0" damping=".02" armature=".005"/>
+    </default>
+    <default class="support">
+      <geom type="sphere" size=".035" mass=".35" friction=".008 .0001 .0001" priority="1" rgba=".2 .25 .3 1"/>
+    </default>
+  </default>
+  <worldbody>
+    <light pos="0 0 6"/>
+    <geom name="ground" type="plane" size="0 0 .1" rgba=".85 .92 .95 1"/>
+    <body name="robot" pos="0 0 .083">
+      <freejoint/>
+      <geom name="base" type="box" pos="0 0 .046" size=".30 .167 .06" mass="11" rgba=".15 .26 .31 1"/>
+      <geom name="bumper" type="box" pos="0 0 .125" size=".30 .225 .018" mass="1" rgba=".22 .39 .42 1"/>
+      <geom name="box" type="box" pos="0 0 .36" size=".267 .195 .2" mass="4" rgba=".97 .99 .99 1"/>
+      <geom name="trim" type="box" pos="0 0 .517" size=".268 .196 .018" mass=".2" rgba="0 .51 .45 1"/>
+      <geom name="lidar" type="cylinder" pos=".175 0 .595" size=".055 .032" mass=".3" rgba=".1 .2 .3 1"/>
+      <geom name="screen" type="box" pos="-.13 0 .65" euler="0 .35 0" size=".015 .092 .064" mass=".5" rgba=".1 .2 .3 1"/>
+      <geom name="cargo" type="box" pos="0 0 .35" size=".20 .13 .12" mass="2" contype="0" conaffinity="0" rgba="0 0 0 0"/>
+      <!-- Ideal low-drag supports, not a model of caster swivel or shimmy. -->
+      <geom class="support" name="nose" pos=".24 0 -.04605"/>
+      <geom class="support" name="tail" pos="-.24 0 -.04605"/>
+      <body name="left" pos="0 .199 0"><joint name="L" class="drive"/><geom name="tyreL" class="drive"/></body>
+      <body name="right" pos="0 -.199 0"><joint name="R" class="drive"/><geom name="tyreR" class="drive"/></body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="left_motor" joint="L" kv="2" forcerange="-2 2" ctrlrange="-8 8"/>
+    <velocity name="right_motor" joint="R" kv="2" forcerange="-2 2" ctrlrange="-8 8"/>
+  </actuator>
+</mujoco>

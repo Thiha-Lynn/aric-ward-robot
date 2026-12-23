@@ -1,0 +1,22 @@
+﻿Item,Quantity,Unit THB,Evidence,URL,Condition,Bench · 25k,Pi lab · 30k,Three X2 trial · 30k,Buy all · comparison
+MY1016Z 24 V 75 rpm,2,1200,Thai listing,https://www.acmedevice.com/product/14560/wheelchair-brushed-dc-motor-รุ่น-my1016z-250w24v-24vdc-13-4a-250w-75r-min,"Surplus lead. Match two tested units and verify torque, output shaft, brakes and encoders.",2400,2400,2400,2400
+Cytron MDDS30,1,2990,Thai listing,https://th.cytron.io/p-30amp-7v-35v-smartdrive-dc-motor-driver-2-channels,Check stall current and regeneration with the selected pack.,2990,2990,2990,2990
+220 mm treaded wheels and hubs,4,400,Target,,"Custom target. Verify the 24-block tread, traction and floor marking.",1600,1600,1600,1600
+Frame and enclosed side drives,1,1900,Target,,"Stock, sprockets, chain, bearings, brackets and guards. Assumes a university workshop.",1900,1900,1900,1900
+24 V traction battery and charger,1,3200,Target,,"Matched commercial set. Require current limits, charge and braking compatibility.",3200,3200,3200,3200
+"Stop, isolation and power",1,2700,Target,,"Allowance for stop hardware, brake interface, disconnect, protection, wiring and regulated rails. Independent review required.",2700,2700,2700,2700
+Pico 2,1,206,Thai listing,https://th.cytron.io/c-robot-chassis/p-raspberry-pi-pico-2,Command timeout and encoder interface. No safety rating.,206,206,206,206
+Encoder pair and interface,1,794,Target,,"Include harnesses, mounting and level matching.",794,794,794,794
+Contact bumper,1,900,Target,,Low perimeter contact switches. Lab backup only.,900,900,900,900
+Box and restraints,1,1000,Target,,"Dummy cargo, cleanable shell, brackets and retention.",1000,1000,1000,1000
+Latch and lid sensors,1,600,Target,,Require independent locked and closed feedback.,600,600,600,600
+Roof scanner · X2,1,2895,Thai listing,https://www.arduitronics.com/product/4403/ydlidar-x2-lidar-360-degree-laser-range-scanner-8m-supports-ros,Navigation experiment. Verify USB kit and ROS 2 support.,2895,2895,2895,2895
+Low scanner · X2,1,2895,Thai listing,https://www.arduitronics.com/product/4403/ydlidar-x2-lidar-360-degree-laser-range-scanner-8m-supports-ros,A candidate to map low objects. Coverage test required.,0,0,2895,2895
+Downward scanner · X2 price proxy,1,2895,Thai listing,https://www.arduitronics.com/product/4403/ydlidar-x2-lidar-360-degree-laser-range-scanner-8m-supports-ros,Price comparison only. 6 Hz cannot reproduce the 20 Hz model. Borrow a validated sensor for cable trials.,0,0,2895,2895
+Pi 5 · 4 GB,1,4202,Thai listing,https://th.cytron.io/c-hat-for-rpi-5/p-raspberry-pi-5-with-4gb-ram,Benchmark navigation and sensor loads. Run Gazebo on a separate workstation.,0,4202,0,4202
+Active cooler,1,230,Thai listing,https://th.cytron.io/p-black-active-cooler-for-raspberry-pi-5,Check thermal headroom under load.,0,230,0,230
+32 GB microSD,1,460,Thai listing,https://th.cytron.io/p-32gb-micro-sd-card-with-noobs-for-rpi,Reimage for the intended ROS host.,0,460,0,460
+Parts,,,,,,21185,26077,26975,31867
+Reserve,,,,,,3178,3912,2698,4781
+Total,,,,,,24363,29989,29673,36648
+Headroom,,,,,,637,11,327,-6648

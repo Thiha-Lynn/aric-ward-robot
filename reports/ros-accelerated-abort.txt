@@ -1,0 +1,17 @@
+/ward/lab/ros/launch.sh: line 34:    41 Aborted                 "$@" > "/tmp/ward/$name.log" 2>&1
+[INFO] [1797928706.729346754] [controller_server]: Received a goal, begin computing control effort.
+[WARN] [1797928709.581001631] [controller_server]: Control loop missed its desired rate of 15.0000 Hz. Current loop rate is 500.0000 Hz.
+[INFO] [1797928736.449707963] [controller_server]: Reached the goal!
+[INFO] [1797928739.527548214] [controller_server]: Received a goal, begin computing control effort.
+corrupted double-linked list
+0.00s L1 4.00,15.00  ROS and Gazebo connected
+0.00s L1 4.00,15.00  To lift lobby
+62.44s L1 30.92,8.09  Reserved lift A
+69.06s L1 30.92,8.09  Door held · entering
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0

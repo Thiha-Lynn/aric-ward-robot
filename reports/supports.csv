@@ -1,0 +1,6 @@
+support_gap_mm,approach_mps,travel_after_signal_m,peak_tilt_deg,model_check
+-0.5,-0.0,0.0,0.124,False
+0,0.3412,0.0835,0.007,True
+0.5,0.3465,0.0858,0.163,True
+1.5,0.3462,0.0873,0.461,True
+3,0.3464,0.088,0.869,True

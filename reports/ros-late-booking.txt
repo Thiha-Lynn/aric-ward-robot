@@ -1,0 +1,19 @@
+0.0 ready 1 4.0 15.0    0
+0.0 ready 1 4.0 15.0    0
+0.0 ready 1 4.0 15.0    0
+0.2 drive 1 4.0 15.0    1
+15.0 drive 1 10.37 12.79    1
+30.1 drive 1 18.49 12.16    1
+45.1 drive 1 26.23 11.04    1
+60.1 drive 1 30.93 8.07    1
+62.1 drive 1 30.93 8.07   mock API offline 1
+Traceback (most recent call last):
+  File "lab/test/integration.py", line 69, in <module>
+    result=run(args.index,args.stop,args.negative)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab/test/integration.py", line 56, in run
+    s=wait(lambda s:s["phase"]=="complete",1100)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab/test/integration.py", line 25, in wait
+    raise AssertionError(s["events"][-5:])
+AssertionError: [[0.0, 'ROS and Gazebo connected'], [0.0, 'To lift lobby'], [62.08, 'mock API offline']]

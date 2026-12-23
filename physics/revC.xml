@@ -1,0 +1,148 @@
+<mujoco model="ARIC C 220 mm tread test">
+  <compiler angle="radian" />
+  <option timestep="0.002" cone="elliptic" iterations="40" />
+  <default>
+    <geom solref="0.008 1" solimp="0.94 0.99 0.001" friction="0.7 0.003 0.0001" condim="3" />
+    <default class="drive">
+      <geom type="cylinder" size=".102 .024" euler="1.5707963 0 0" mass="1.928" rgba=".10 .16 .20 1" priority="1" friction="0.45 .003 .0001" />
+      <joint type="hinge" axis="0 1 0" damping=".02" armature=".005" />
+    </default>
+    <default class="support">
+      <geom type="sphere" size=".035" mass=".35" friction=".008 .0001 .0001" priority="1" rgba=".2 .25 .3 1" />
+    </default>
+  </default>
+  <worldbody>
+    <light pos="0 0 6" />
+    <geom name="ground" type="plane" size="0 0 .1" rgba=".85 .92 .95 1" />
+    <body name="robot" pos="0 0 .1105">
+      <freejoint />
+      <geom name="base" type="box" pos="0 0 .046" size=".30 .167 .06" mass="11" rgba=".15 .26 .31 1" />
+      <geom name="bumper" type="box" pos="0 0 .137" size=".30 .225 .018" mass="1" rgba=".22 .39 .42 1" />
+      <geom name="box" type="box" pos="0 0 .36" size=".267 .195 .2" mass="4" rgba=".97 .99 .99 1" />
+      <geom name="trim" type="box" pos="0 0 .517" size=".268 .196 .018" mass=".2" rgba="0 .51 .45 1" />
+      <geom name="lidar" type="cylinder" pos=".175 0 .64" size=".055 .032" mass=".3" rgba=".1 .2 .3 1" />
+      <geom name="screen" type="box" pos="-.28 0 .437" euler="0 0 0" size=".015 .092 .064" mass=".5" rgba=".1 .2 .3 1" />
+      <geom name="cargo" type="box" pos="0 0 .35" size=".20 .13 .12" mass="2" contype="0" conaffinity="0" rgba="0 0 0 0" />
+      <body name="L0" pos="0.14 0.199 0">
+        <joint name="L0" class="drive" />
+        <geom name="wheelL0" class="drive" />
+        <geom name="treadL0_0" type="box" pos="0.0 0 0.105" euler="0 0.0 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_1" type="box" pos="0.027175999735764678 0 0.10142221176035217" euler="0 0.2617993877991494 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_2" type="box" pos="0.05249999999999999 0 0.09093266739736607" euler="0 0.5235987755982988 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_3" type="box" pos="0.07424621202458748 0 0.07424621202458749" euler="0 0.7853981633974483 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_4" type="box" pos="0.09093266739736605 0 0.05250000000000001" euler="0 1.0471975511965976 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_5" type="box" pos="0.10142221176035217 0 0.027175999735764678" euler="0 1.3089969389957472 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_6" type="box" pos="0.105 0 6.429395695523604e-18" euler="0 1.5707963267948966 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_7" type="box" pos="0.10142221176035217 0 -0.027175999735764664" euler="0 1.832595714594046 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_8" type="box" pos="0.09093266739736607 0 -0.05249999999999998" euler="0 2.0943951023931953 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_9" type="box" pos="0.07424621202458749 0 -0.07424621202458748" euler="0 2.356194490192345 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_10" type="box" pos="0.05249999999999999 0 -0.09093266739736607" euler="0 2.6179938779914944 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_11" type="box" pos="0.027175999735764705 0 -0.10142221176035215" euler="0 2.8797932657906435 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_12" type="box" pos="1.2858791391047208e-17 0 -0.105" euler="0 3.141592653589793 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_13" type="box" pos="-0.02717599973576468 0 -0.10142221176035217" euler="0 3.4033920413889427 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_14" type="box" pos="-0.05249999999999998 0 -0.09093266739736608" euler="0 3.665191429188092 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_15" type="box" pos="-0.07424621202458745 0 -0.07424621202458753" euler="0 3.926990816987241 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_16" type="box" pos="-0.09093266739736602 0 -0.05250000000000005" euler="0 4.1887902047863905 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_17" type="box" pos="-0.10142221176035217 0 -0.027175999735764664" euler="0 4.4505895925855405 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_18" type="box" pos="-0.105 0 -1.928818708657081e-17" euler="0 4.71238898038469 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_19" type="box" pos="-0.10142221176035218 0 0.02717599973576463" euler="0 4.974188368183839 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_20" type="box" pos="-0.09093266739736605 0 0.05250000000000001" euler="0 5.235987755982989 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_21" type="box" pos="-0.0742462120245875 0 0.07424621202458746" euler="0 5.497787143782138 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_22" type="box" pos="-0.05250000000000005 0 0.09093266739736602" euler="0 5.759586531581287 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL0_23" type="box" pos="-0.027175999735764764 0 0.10142221176035214" euler="0 6.021385919380436 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+      </body>
+      <body name="R0" pos="0.14 -0.199 0">
+        <joint name="R0" class="drive" />
+        <geom name="wheelR0" class="drive" />
+        <geom name="treadR0_0" type="box" pos="0.0 0 0.105" euler="0 0.0 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_1" type="box" pos="0.027175999735764678 0 0.10142221176035217" euler="0 0.2617993877991494 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_2" type="box" pos="0.05249999999999999 0 0.09093266739736607" euler="0 0.5235987755982988 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_3" type="box" pos="0.07424621202458748 0 0.07424621202458749" euler="0 0.7853981633974483 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_4" type="box" pos="0.09093266739736605 0 0.05250000000000001" euler="0 1.0471975511965976 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_5" type="box" pos="0.10142221176035217 0 0.027175999735764678" euler="0 1.3089969389957472 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_6" type="box" pos="0.105 0 6.429395695523604e-18" euler="0 1.5707963267948966 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_7" type="box" pos="0.10142221176035217 0 -0.027175999735764664" euler="0 1.832595714594046 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_8" type="box" pos="0.09093266739736607 0 -0.05249999999999998" euler="0 2.0943951023931953 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_9" type="box" pos="0.07424621202458749 0 -0.07424621202458748" euler="0 2.356194490192345 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_10" type="box" pos="0.05249999999999999 0 -0.09093266739736607" euler="0 2.6179938779914944 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_11" type="box" pos="0.027175999735764705 0 -0.10142221176035215" euler="0 2.8797932657906435 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_12" type="box" pos="1.2858791391047208e-17 0 -0.105" euler="0 3.141592653589793 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_13" type="box" pos="-0.02717599973576468 0 -0.10142221176035217" euler="0 3.4033920413889427 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_14" type="box" pos="-0.05249999999999998 0 -0.09093266739736608" euler="0 3.665191429188092 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_15" type="box" pos="-0.07424621202458745 0 -0.07424621202458753" euler="0 3.926990816987241 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_16" type="box" pos="-0.09093266739736602 0 -0.05250000000000005" euler="0 4.1887902047863905 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_17" type="box" pos="-0.10142221176035217 0 -0.027175999735764664" euler="0 4.4505895925855405 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_18" type="box" pos="-0.105 0 -1.928818708657081e-17" euler="0 4.71238898038469 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_19" type="box" pos="-0.10142221176035218 0 0.02717599973576463" euler="0 4.974188368183839 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_20" type="box" pos="-0.09093266739736605 0 0.05250000000000001" euler="0 5.235987755982989 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_21" type="box" pos="-0.0742462120245875 0 0.07424621202458746" euler="0 5.497787143782138 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_22" type="box" pos="-0.05250000000000005 0 0.09093266739736602" euler="0 5.759586531581287 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR0_23" type="box" pos="-0.027175999735764764 0 0.10142221176035214" euler="0 6.021385919380436 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+      </body>
+      <body name="L1" pos="-0.14 0.199 0">
+        <joint name="L1" class="drive" />
+        <geom name="wheelL1" class="drive" />
+        <geom name="treadL1_0" type="box" pos="0.0 0 0.105" euler="0 0.0 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_1" type="box" pos="0.027175999735764678 0 0.10142221176035217" euler="0 0.2617993877991494 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_2" type="box" pos="0.05249999999999999 0 0.09093266739736607" euler="0 0.5235987755982988 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_3" type="box" pos="0.07424621202458748 0 0.07424621202458749" euler="0 0.7853981633974483 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_4" type="box" pos="0.09093266739736605 0 0.05250000000000001" euler="0 1.0471975511965976 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_5" type="box" pos="0.10142221176035217 0 0.027175999735764678" euler="0 1.3089969389957472 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_6" type="box" pos="0.105 0 6.429395695523604e-18" euler="0 1.5707963267948966 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_7" type="box" pos="0.10142221176035217 0 -0.027175999735764664" euler="0 1.832595714594046 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_8" type="box" pos="0.09093266739736607 0 -0.05249999999999998" euler="0 2.0943951023931953 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_9" type="box" pos="0.07424621202458749 0 -0.07424621202458748" euler="0 2.356194490192345 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_10" type="box" pos="0.05249999999999999 0 -0.09093266739736607" euler="0 2.6179938779914944 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_11" type="box" pos="0.027175999735764705 0 -0.10142221176035215" euler="0 2.8797932657906435 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_12" type="box" pos="1.2858791391047208e-17 0 -0.105" euler="0 3.141592653589793 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_13" type="box" pos="-0.02717599973576468 0 -0.10142221176035217" euler="0 3.4033920413889427 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_14" type="box" pos="-0.05249999999999998 0 -0.09093266739736608" euler="0 3.665191429188092 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_15" type="box" pos="-0.07424621202458745 0 -0.07424621202458753" euler="0 3.926990816987241 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_16" type="box" pos="-0.09093266739736602 0 -0.05250000000000005" euler="0 4.1887902047863905 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_17" type="box" pos="-0.10142221176035217 0 -0.027175999735764664" euler="0 4.4505895925855405 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_18" type="box" pos="-0.105 0 -1.928818708657081e-17" euler="0 4.71238898038469 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_19" type="box" pos="-0.10142221176035218 0 0.02717599973576463" euler="0 4.974188368183839 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_20" type="box" pos="-0.09093266739736605 0 0.05250000000000001" euler="0 5.235987755982989 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_21" type="box" pos="-0.0742462120245875 0 0.07424621202458746" euler="0 5.497787143782138 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_22" type="box" pos="-0.05250000000000005 0 0.09093266739736602" euler="0 5.759586531581287 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadL1_23" type="box" pos="-0.027175999735764764 0 0.10142221176035214" euler="0 6.021385919380436 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+      </body>
+      <body name="R1" pos="-0.14 -0.199 0">
+        <joint name="R1" class="drive" />
+        <geom name="wheelR1" class="drive" />
+        <geom name="treadR1_0" type="box" pos="0.0 0 0.105" euler="0 0.0 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_1" type="box" pos="0.027175999735764678 0 0.10142221176035217" euler="0 0.2617993877991494 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_2" type="box" pos="0.05249999999999999 0 0.09093266739736607" euler="0 0.5235987755982988 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_3" type="box" pos="0.07424621202458748 0 0.07424621202458749" euler="0 0.7853981633974483 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_4" type="box" pos="0.09093266739736605 0 0.05250000000000001" euler="0 1.0471975511965976 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_5" type="box" pos="0.10142221176035217 0 0.027175999735764678" euler="0 1.3089969389957472 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_6" type="box" pos="0.105 0 6.429395695523604e-18" euler="0 1.5707963267948966 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_7" type="box" pos="0.10142221176035217 0 -0.027175999735764664" euler="0 1.832595714594046 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_8" type="box" pos="0.09093266739736607 0 -0.05249999999999998" euler="0 2.0943951023931953 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_9" type="box" pos="0.07424621202458749 0 -0.07424621202458748" euler="0 2.356194490192345 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_10" type="box" pos="0.05249999999999999 0 -0.09093266739736607" euler="0 2.6179938779914944 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_11" type="box" pos="0.027175999735764705 0 -0.10142221176035215" euler="0 2.8797932657906435 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_12" type="box" pos="1.2858791391047208e-17 0 -0.105" euler="0 3.141592653589793 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_13" type="box" pos="-0.02717599973576468 0 -0.10142221176035217" euler="0 3.4033920413889427 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_14" type="box" pos="-0.05249999999999998 0 -0.09093266739736608" euler="0 3.665191429188092 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_15" type="box" pos="-0.07424621202458745 0 -0.07424621202458753" euler="0 3.926990816987241 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_16" type="box" pos="-0.09093266739736602 0 -0.05250000000000005" euler="0 4.1887902047863905 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_17" type="box" pos="-0.10142221176035217 0 -0.027175999735764664" euler="0 4.4505895925855405 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_18" type="box" pos="-0.105 0 -1.928818708657081e-17" euler="0 4.71238898038469 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_19" type="box" pos="-0.10142221176035218 0 0.02717599973576463" euler="0 4.974188368183839 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_20" type="box" pos="-0.09093266739736605 0 0.05250000000000001" euler="0 5.235987755982989 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_21" type="box" pos="-0.0742462120245875 0 0.07424621202458746" euler="0 5.497787143782138 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_22" type="box" pos="-0.05250000000000005 0 0.09093266739736602" euler="0 5.759586531581287 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+        <geom name="treadR1_23" type="box" pos="-0.027175999735764764 0 0.10142221176035214" euler="0 6.021385919380436 0" size=".010 .023 .005" mass=".003" priority="1" friction="0.45 .003 .0001" rgba=".12 .18 .19 1" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motorL0" joint="L0" kv="6" forcerange="-12 12" ctrlrange="-8 8" />
+    <velocity name="motorR0" joint="R0" kv="6" forcerange="-12 12" ctrlrange="-8 8" />
+  </actuator>
+  <equality>
+    <joint joint1="L1" joint2="L0" polycoef="0 1 0 0 0" solref=".006 1" />
+    <joint joint1="R1" joint2="R0" polycoef="0 1 0 0 0" solref=".006 1" />
+  </equality>
+</mujoco>

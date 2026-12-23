@@ -1,0 +1,34 @@
+✔ budget figures and reserves (2.187417ms)
+✔ pharmacy to ward with full custody and empty return (21.288ms)
+✔ opd to lab with full custody and empty return (2.24925ms)
+✔ store to nurses with full custody and empty return (3.535625ms)
+✔ wardB to lab with full custody and empty return (9.538042ms)
+✔ pharmacy to opd with full custody and empty return (1.844291ms)
+✔ nurses to care with full custody and empty return (3.743708ms)
+✔ door, local sensing, stopped car, assignment and fresh monotonically ordered observations are mandatory (0.3605ms)
+✔ charge gate and low battery stop (0.569833ms)
+✔ closed aisle makes a detour, mid-edge blockage holds (3.468375ms)
+✔ person pauses movement and estop requires reset then explicit resume (0.856333ms)
+✔ busy delays entry then clears (3.214792ms)
+✔ door delays entry then clears (4.375333ms)
+✔ person delays entry then clears (2.446792ms)
+✔ clearance lost during enter (1.090875ms)
+✔ clearance lost during exit (0.667958ms)
+✔ offline prevents false arrival (0.966791ms)
+✔ wrong prevents false arrival (0.835083ms)
+✔ busy prevents false arrival (0.859ms)
+✔ stale message during crossing freezes run (0.292375ms)
+✔ temperature excursion remains quarantined even after cooling and valid PIN (0.423042ms)
+✔ three PIN failures lock out handoff (0.337083ms)
+✔ temperature and time continue during emergency stop (0.300583ms)
+✔ unlatched cargo cannot move (0.141667ms)
+✔ invalid booking and clock evidence fail closed (0.517208ms)
+✔ a substituted destination is rejected before entry (1.117584ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201.606
