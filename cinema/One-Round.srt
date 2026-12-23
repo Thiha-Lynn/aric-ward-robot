@@ -1,0 +1,180 @@
+1
+00:00:00,800 --> 00:00:14,300
+A delivery begins at the charging station. Across two floors, the
+pharmacy and Ward A share a single elevator.
+
+2
+00:00:15,800 --> 00:00:29,300
+This journey follows recorded Gazebo positions. Staff and
+furnishings illustrate the setting. The robot’s route comes from
+the simulation.
+
+3
+00:00:30,800 --> 00:00:44,300
+Four treaded wheels carry a removable tray, with the battery low
+in the frame and a horizontal laser scanner above the lid.
+
+4
+00:00:45,800 --> 00:00:59,300
+The rear display gives staff a destination and a custody state.
+Release depends on a verified receiver. Identities in this
+demonstration are simulated.
+
+5
+00:01:00,800 --> 00:01:14,300
+Separate the top, service panels and drive assemblies. The load
+sits between the rails. Keeping it near the centre limits the
+shift in balance.
+
+6
+00:01:15,800 --> 00:01:29,300
+A geared motor on each side drives two linked wheels. Matching
+sprockets keep the front and rear shafts turning together.
+
+7
+00:01:30,800 --> 00:01:44,300
+Twenty-four tread blocks surround a 204 millimetre core. The outer
+diameter reaches 220 millimetres. Grip depends on the real floor
+and the load.
+
+8
+00:01:45,800 --> 00:01:59,300
+Follow the red power branch from battery monitoring to
+distribution. The green and blue paths represent low voltage
+supplies and data. These are conceptual connections.
+
+9
+00:02:00,800 --> 00:02:14,300
+An encoder reports shaft motion. The Pico controller checks for
+stale commands. Shaft motion alone cannot reveal how far a
+slipping tire has travelled.
+
+10
+00:02:15,800 --> 00:02:29,300
+Two motor channels control the two sides. A turn depends on the
+speed difference. Real currents, braking energy and cooling still
+need measurements.
+
+11
+00:02:30,800 --> 00:02:44,300
+The proposed Raspberry Pi hosts the mission software. A navigation
+planner chooses a path and the local controller updates the
+velocity request as observations arrive.
+
+12
+00:02:45,800 --> 00:02:59,300
+The roof scanner sees horizontal distances. Low objects can
+disappear under that plane. A front pair compares a level fan with
+a tilted one.
+
+13
+00:03:00,800 --> 00:03:14,300
+The floor model tilts six degrees at a height of 115 millimetres.
+A shift of just two tenths of a degree caused false alarms in
+every matched blank of one study.
+
+14
+00:03:15,800 --> 00:03:29,300
+Sensor frames and timestamps must agree. The executive waits for
+fresh scans after each simulated change of floors, before allowing
+the next navigation goal.
+
+15
+00:03:30,800 --> 00:03:44,300
+Watch the first leg at the pharmacy. The payload is loaded and the
+demo sender seals the tray before the next leg begins.
+
+16
+00:03:45,800 --> 00:03:59,300
+The latch and lid each need feedback. A closed lid can still be
+unlocked. The mission checks custody during movement.
+
+17
+00:04:00,800 --> 00:04:14,300
+Follow the amber ring as the robot heads to the lift lobby. It
+marks the robot’s recorded position on this floor.
+
+18
+00:04:15,800 --> 00:04:29,300
+The robot approaches the waiting point. A local mock service
+accepts the reservation. The hospital provider has yet to supply
+the real interface.
+
+19
+00:04:30,800 --> 00:04:44,300
+The door is held while the robot enters. The simulation checks the
+reservation and floor state. An unknown high sill blocks the
+normal protocol.
+
+20
+00:04:45,800 --> 00:04:59,300
+The mock ride changes floors by relocating the simulated robot.
+The executive waits for the correct landing and fresh measurements
+before motion resumes.
+
+21
+00:05:00,800 --> 00:05:14,300
+After leaving the cabin, the robot releases the lift. The fixed
+navigation grid covers both floor maps so a transfer stays inside
+the grid.
+
+22
+00:05:15,800 --> 00:05:29,300
+All twelve hundred paired-speed wheel simulations passed a rigid
+twenty millimetre strip. The largest sideways excursion was nearly
+fourteen centimetres. Physical door clearance remains open.
+
+23
+00:05:30,800 --> 00:05:44,300
+At twenty hertz, calibrated ten millimetre cable cases performed
+well under low noise. The matched blank floor reveals how easily
+increased noise can trigger the same alert.
+
+24
+00:05:45,800 --> 00:05:59,300
+A contact edge and an emergency button need a separate motion
+inhibit. The diagram demonstrates the intended logic. Real
+stopping distance needs supervised testing.
+
+25
+00:06:00,800 --> 00:06:14,300
+A delivery requires a verified receiver. Losing communication or
+arriving at the wrong floor must keep the cargo secured.
+
+26
+00:06:15,800 --> 00:06:29,300
+On level two the robot arrives at Ward A. The recorded receiver
+confirmation came just over three minutes after dispatch.
+
+27
+00:06:30,800 --> 00:06:44,300
+The return leg uses the same lift. The event record includes a
+second reservation and another verified landing.
+
+28
+00:06:45,800 --> 00:06:59,300
+The last leg ends at the dock goal. Reaching the navigation
+tolerance does not prove the charger contacts have engaged.
+
+29
+00:07:00,800 --> 00:07:14,300
+Before charging, the proposed interface must check alignment and
+pack compatibility. The recorded cross-floor trip stopped about
+thirteen centimetres from its goal.
+
+30
+00:07:15,800 --> 00:07:29,300
+The removable tray, side panels and separate electronics make it
+easier to inspect individual assemblies. Final service clearances
+require a physical fit check.
+
+31
+00:07:30,800 --> 00:07:44,300
+From pickup to receipt and back to base, this simulated mission
+travelled almost 124 metres in just under six minutes.
+
+32
+00:07:45,800 --> 00:07:59,300
+The next step is a supervised comparison with the physical
+prototype. The goal is simple. Give hospital staff more time with
+patients.

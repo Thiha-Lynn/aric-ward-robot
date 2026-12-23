@@ -1,0 +1,1122 @@
+{
+  "shots": [
+    [
+      0,
+      "The morning round",
+      "map",
+      "A delivery begins at the charging station. Across two floors, the pharmacy and Ward A share a single elevator.",
+      0,
+      19
+    ],
+    [
+      15,
+      "A trip across the hospital",
+      "follow",
+      "This journey follows recorded Gazebo positions. Staff and furnishings illustrate the setting. The robot’s route comes from the simulation.",
+      19,
+      25
+    ],
+    [
+      30,
+      "Meet ARIC",
+      "whole",
+      "Four treaded wheels carry a removable tray, with the battery low in the frame and a horizontal laser scanner above the lid."
+    ],
+    [
+      45,
+      "A controlled handoff",
+      "screen",
+      "The rear display gives staff a destination and a custody state. Release depends on a verified receiver. Identities in this demonstration are simulated."
+    ],
+    [
+      60,
+      "Inside the enclosure",
+      "split",
+      "Separate the top, service panels and drive assemblies. The load sits between the rails. Keeping it near the centre limits the shift in balance."
+    ],
+    [
+      75,
+      "Paired traction",
+      "driveL",
+      "A geared motor on each side drives two linked wheels. Matching sprockets keep the front and rear shafts turning together."
+    ],
+    [
+      90,
+      "Where the tire meets the floor",
+      "wheelLF",
+      "Twenty-four tread blocks surround a 204 millimetre core. The outer diameter reaches 220 millimetres. Grip depends on the real floor and the load."
+    ],
+    [
+      105,
+      "From pack to payload",
+      "network",
+      "Follow the red power branch from battery monitoring to distribution. The green and blue paths represent low voltage supplies and data. These are conceptual connections."
+    ],
+    [
+      120,
+      "Reading motion",
+      "pico",
+      "An encoder reports shaft motion. The Pico controller checks for stale commands. Shaft motion alone cannot reveal how far a slipping tire has travelled."
+    ],
+    [
+      135,
+      "Left and right",
+      "driver",
+      "Two motor channels control the two sides. A turn depends on the speed difference. Real currents, braking energy and cooling still need measurements."
+    ],
+    [
+      150,
+      "Navigation compute",
+      "pi",
+      "The proposed Raspberry Pi hosts the mission software. A navigation planner chooses a path and the local controller updates the velocity request as observations arrive."
+    ],
+    [
+      165,
+      "Three scan planes",
+      "scan",
+      "The roof scanner sees horizontal distances. Low objects can disappear under that plane. A front pair compares a level fan with a tilted one."
+    ],
+    [
+      180,
+      "A fraction of a degree",
+      "down",
+      "The floor model tilts six degrees at a height of 115 millimetres. A shift of just two tenths of a degree caused false alarms in every matched blank of one study."
+    ],
+    [
+      195,
+      "From measurements to motion",
+      "hub",
+      "Sensor frames and timestamps must agree. The executive waits for fresh scans after each simulated change of floors, before allowing the next navigation goal."
+    ],
+    [
+      210,
+      "Collect at pharmacy",
+      "follow",
+      "Watch the first leg at the pharmacy. The payload is loaded and the demo sender seals the tray before the next leg begins.",
+      20,
+      34
+    ],
+    [
+      225,
+      "A locked journey",
+      "latch",
+      "The latch and lid each need feedback. A closed lid can still be unlocked. The mission checks custody during movement."
+    ],
+    [
+      240,
+      "Across the concourse",
+      "map",
+      "The recorded robot heads to the lift lobby. The turquoise line shows sampled travel on this floor. It does not predict the movement of the people shown here.",
+      34,
+      66
+    ],
+    [
+      255,
+      "Reserve lift A",
+      "follow",
+      "The robot approaches the waiting point. A local mock service accepts the reservation. The hospital provider has yet to supply the real interface.",
+      66,
+      86.42
+    ],
+    [
+      270,
+      "Cross the sill",
+      "follow",
+      "The door is held while the robot enters. The simulation checks the reservation and floor state. An unknown high sill blocks the normal protocol.",
+      86.42,
+      104.05
+    ],
+    [
+      285,
+      "Verify the landing",
+      "follow",
+      "The mock ride changes floors by relocating the simulated robot. The executive waits for the correct landing and fresh measurements before motion resumes.",
+      104.05,
+      113
+    ],
+    [
+      300,
+      "Exit on level two",
+      "follow",
+      "After leaving the cabin, the robot releases the lift. The fixed navigation grid covers both floor maps so a transfer stays inside the grid.",
+      113,
+      135
+    ],
+    [
+      315,
+      "A strip is not a gap",
+      "wheelRF",
+      "All twelve hundred paired-speed wheel simulations passed a rigid twenty millimetre strip. The largest sideways excursion was nearly fourteen centimetres. Physical door clearance remains open."
+    ],
+    [
+      330,
+      "Test the empty floor",
+      "scan",
+      "At twenty hertz, calibrated ten millimetre cable cases performed well under low noise. The matched blank floor reveals how easily increased noise can trigger the same alert."
+    ],
+    [
+      345,
+      "An independent stop",
+      "safe",
+      "A contact edge and an emergency button need a separate motion inhibit. The diagram demonstrates the intended logic. Real stopping distance needs supervised testing."
+    ],
+    [
+      360,
+      "Protect the handoff",
+      "cargo",
+      "A delivery requires a verified receiver. Losing communication or arriving at the wrong floor must keep the cargo secured."
+    ],
+    [
+      375,
+      "Ward A",
+      "follow",
+      "On level two the robot arrives at Ward A. The recorded receiver confirmation came just over three minutes after dispatch.",
+      162,
+      187.25
+    ],
+    [
+      390,
+      "The way back",
+      "map",
+      "The return leg uses the same lift. The event record includes a second reservation and another verified landing.",
+      187.25,
+      270.86
+    ],
+    [
+      405,
+      "Return to base",
+      "follow",
+      "The last leg ends at the dock goal. Reaching the navigation tolerance does not prove the charger contacts have engaged.",
+      333,
+      357.532
+    ],
+    [
+      420,
+      "Charge alignment",
+      "dock",
+      "Before charging, the proposed interface must check alignment and pack compatibility. The recorded cross-floor trip stopped about thirteen centimetres from its goal."
+    ],
+    [
+      435,
+      "The service interval",
+      "split",
+      "The removable tray, side panels and separate electronics make it easier to inspect individual assemblies. Final service clearances require a physical fit check."
+    ],
+    [
+      450,
+      "One complete round",
+      "map",
+      "From pickup to receipt and back to base, this simulated mission travelled almost 124 metres in just under six minutes.",
+      350,
+      357.532
+    ],
+    [
+      465,
+      "ARIC • Ward robot",
+      "whole",
+      "The next step is a supervised comparison with the physical prototype. The goal is simple. Give hospital staff more time with patients."
+    ]
+  ],
+  "routes": [
+    [
+      "bms",
+      "power",
+      "Power"
+    ],
+    [
+      "power",
+      "driver",
+      "Power"
+    ],
+    [
+      "power",
+      "pi",
+      "Supply"
+    ],
+    [
+      "power",
+      "hub",
+      "Supply"
+    ],
+    [
+      "pi",
+      "pico",
+      "Data"
+    ],
+    [
+      "pico",
+      "driver",
+      "Motor"
+    ],
+    [
+      "hub",
+      "pi",
+      "Data"
+    ],
+    [
+      "cargo",
+      "pico",
+      "Data"
+    ],
+    [
+      "pi",
+      "hmi",
+      "Data"
+    ],
+    [
+      "safe",
+      "driver",
+      "Stop"
+    ],
+    [
+      "dock",
+      "bms",
+      "Power"
+    ],
+    [
+      "power",
+      "safe",
+      "Supply"
+    ],
+    [
+      "pico",
+      "safe",
+      "Data"
+    ],
+    [
+      "hub",
+      "cargo",
+      "Data"
+    ]
+  ],
+  "parts": {
+    "body": {
+      "id": "body",
+      "cat": 0,
+      "title": "Service enclosure",
+      "spec": "534 × 390 mm footprint",
+      "desc": "The washable outer panels shield the cargo and electronics. Remove the side skins to reach the frame and looms. Corner radii and panel joints are illustrative.",
+      "link": "Frame · Cargo tray",
+      "home": [
+        0,
+        469,
+        0
+      ],
+      "delta": [
+        -460,
+        180,
+        -165
+      ]
+    },
+    "lid": {
+      "id": "lid",
+      "cat": 0,
+      "title": "Lift-off lid",
+      "spec": "Top service access",
+      "desc": "Carries the roof sensor and the emergency button. The visual lift shows the service clearance concept. A physical lid needs cable strain relief.",
+      "link": "Interlock · Roof scanner",
+      "home": [
+        0,
+        683,
+        0
+      ],
+      "delta": [
+        0,
+        470,
+        0
+      ]
+    },
+    "led": {
+      "id": "led",
+      "cat": 0,
+      "title": "Status bar",
+      "spec": "Signal concept",
+      "desc": "Shows progress and attention states. Text on the interface repeats the meaning of each colour.",
+      "link": "Pico 2 · HMI",
+      "home": [
+        0,
+        625,
+        273
+      ],
+      "delta": [
+        0,
+        320,
+        210
+      ]
+    },
+    "frame": {
+      "id": "frame",
+      "cat": 0,
+      "title": "Aluminium frame",
+      "spec": "600 mm base length",
+      "desc": "Carries the motor mounts and keeps the removable battery low. The rails define the service envelope. Validate loads and tip stability before machining.",
+      "link": "Body · Axles · Battery",
+      "home": [
+        0,
+        0,
+        0
+      ],
+      "delta": [
+        0,
+        0,
+        0
+      ]
+    },
+    "bumper": {
+      "id": "bumper",
+      "cat": 4,
+      "title": "Contact bumper",
+      "spec": "Perimeter switches",
+      "desc": "A physical touch requests a stop when perception misses an obstacle. It cannot prevent the initial contact. The switches are lab candidates.",
+      "link": "Safety input · Motion inhibit",
+      "home": [
+        0,
+        248,
+        0
+      ],
+      "delta": [
+        0,
+        12,
+        380
+      ]
+    },
+    "wheelRR": {
+      "id": "wheelRR",
+      "cat": 1,
+      "title": "Starboard rear wheel",
+      "spec": "Ø 220 mm · 24 treads",
+      "desc": "The 204 mm core carries 24 transverse blocks. The linked pair climbed a rigid 20 mm strip in the model. Real tire deformation and elevator gaps need separate testing.",
+      "link": "Hub · Side drive",
+      "home": [
+        -199,
+        110,
+        -140
+      ],
+      "delta": [
+        -375,
+        -30,
+        -100
+      ]
+    },
+    "wheelRF": {
+      "id": "wheelRF",
+      "cat": 1,
+      "title": "Starboard front wheel",
+      "spec": "Ø 220 mm · 24 treads",
+      "desc": "The 204 mm core carries 24 transverse blocks. The linked pair climbed a rigid 20 mm strip in the model. Real tire deformation and elevator gaps need separate testing.",
+      "link": "Hub · Side drive",
+      "home": [
+        -199,
+        110,
+        140
+      ],
+      "delta": [
+        -375,
+        -30,
+        100
+      ]
+    },
+    "driveR": {
+      "id": "driveR",
+      "cat": 1,
+      "title": "Starboard transmission",
+      "spec": "1:1 chain · 280 mm wheelbase",
+      "desc": "Equal sprockets connect both wheels on one side. The motor drives the rear shaft. Guards, bearings and chain tension need physical fit checks.",
+      "link": "Motor · Two hubs",
+      "home": [
+        -166,
+        110,
+        0
+      ],
+      "delta": [
+        -184,
+        -25,
+        0
+      ]
+    },
+    "motorR": {
+      "id": "motorR",
+      "cat": 1,
+      "title": "Starboard gearmotor",
+      "spec": "MY1016Z candidate · 24 V · 75 rpm",
+      "desc": "The gearbox trades speed for torque. The simulation limits each linked side to 12 N·m. Confirm the candidate shaft, braking behaviour and current under load.",
+      "link": "MDDS30 · Encoder · Sprocket",
+      "home": [
+        -83,
+        123,
+        -138
+      ],
+      "delta": [
+        -92,
+        0,
+        -264
+      ]
+    },
+    "encR": {
+      "id": "encR",
+      "cat": 1,
+      "title": "Starboard encoder",
+      "spec": "Shaft feedback",
+      "desc": "Pulses estimate shaft speed and travel. Disagreement between sides can indicate a stall. Wheel slip can still produce misleading odometry.",
+      "link": "Gearmotor → Pico 2",
+      "home": [
+        -14,
+        123,
+        -138
+      ],
+      "delta": [
+        -62,
+        72,
+        -410
+      ]
+    },
+    "wheelLR": {
+      "id": "wheelLR",
+      "cat": 1,
+      "title": "Port rear wheel",
+      "spec": "Ø 220 mm · 24 treads",
+      "desc": "The 204 mm core carries 24 transverse blocks. The linked pair climbed a rigid 20 mm strip in the model. Real tire deformation and elevator gaps need separate testing.",
+      "link": "Hub · Side drive",
+      "home": [
+        199,
+        110,
+        -140
+      ],
+      "delta": [
+        375,
+        -30,
+        -100
+      ]
+    },
+    "wheelLF": {
+      "id": "wheelLF",
+      "cat": 1,
+      "title": "Port front wheel",
+      "spec": "Ø 220 mm · 24 treads",
+      "desc": "The 204 mm core carries 24 transverse blocks. The linked pair climbed a rigid 20 mm strip in the model. Real tire deformation and elevator gaps need separate testing.",
+      "link": "Hub · Side drive",
+      "home": [
+        199,
+        110,
+        140
+      ],
+      "delta": [
+        375,
+        -30,
+        100
+      ]
+    },
+    "driveL": {
+      "id": "driveL",
+      "cat": 1,
+      "title": "Port transmission",
+      "spec": "1:1 chain · 280 mm wheelbase",
+      "desc": "Equal sprockets connect both wheels on one side. The motor drives the rear shaft. Guards, bearings and chain tension need physical fit checks.",
+      "link": "Motor · Two hubs",
+      "home": [
+        166,
+        110,
+        0
+      ],
+      "delta": [
+        184,
+        -25,
+        0
+      ]
+    },
+    "motorL": {
+      "id": "motorL",
+      "cat": 1,
+      "title": "Port gearmotor",
+      "spec": "MY1016Z candidate · 24 V · 75 rpm",
+      "desc": "The gearbox trades speed for torque. The simulation limits each linked side to 12 N·m. Confirm the candidate shaft, braking behaviour and current under load.",
+      "link": "MDDS30 · Encoder · Sprocket",
+      "home": [
+        83,
+        123,
+        -138
+      ],
+      "delta": [
+        92,
+        0,
+        -264
+      ]
+    },
+    "encL": {
+      "id": "encL",
+      "cat": 1,
+      "title": "Port encoder",
+      "spec": "Shaft feedback",
+      "desc": "Pulses estimate shaft speed and travel. Disagreement between sides can indicate a stall. Wheel slip can still produce misleading odometry.",
+      "link": "Gearmotor → Pico 2",
+      "home": [
+        14,
+        123,
+        -138
+      ],
+      "delta": [
+        62,
+        72,
+        -410
+      ]
+    },
+    "pack": {
+      "id": "pack",
+      "cat": 2,
+      "title": "Traction battery",
+      "spec": "24 V nominal · chemistry TBD",
+      "desc": "Provides traction power. The pack, charger and motor controller must be checked together for current limits and regenerative braking.",
+      "link": "Battery monitor → Distribution",
+      "home": [
+        0,
+        140,
+        70
+      ],
+      "delta": [
+        0,
+        10,
+        485
+      ]
+    },
+    "contacts": {
+      "id": "contacts",
+      "cat": 2,
+      "title": "Charging contacts",
+      "spec": "Dock interface concept",
+      "desc": "Two spring contacts illustrate alignment at the dock. A charging handshake and independent electrical protection still need engineering.",
+      "link": "Dock PCB · Battery monitor",
+      "home": [
+        0,
+        149,
+        -289
+      ],
+      "delta": [
+        0,
+        0,
+        -305
+      ]
+    },
+    "stop": {
+      "id": "stop",
+      "cat": 2,
+      "title": "Emergency stop",
+      "spec": "Independent inhibit concept",
+      "desc": "The mushroom button requests a stop through an independent path. A supervised reset and a separate restart are required. This interactive example only changes the display.",
+      "link": "Safety interface · Traction enable",
+      "home": [
+        119,
+        722,
+        -154
+      ],
+      "delta": [
+        185,
+        520,
+        -119
+      ]
+    },
+    "roof": {
+      "id": "roof",
+      "cat": 4,
+      "title": "Roof LiDAR",
+      "spec": "360° · X2 candidate",
+      "desc": "A horizontal scan measures ranges for mapping and localization. Objects below the scan plane require other sensors. The displayed rays illustrate coverage.",
+      "link": "USB → ROS 2 → Nav2",
+      "home": [
+        0,
+        750,
+        175
+      ],
+      "delta": [
+        0,
+        620,
+        130
+      ]
+    },
+    "low": {
+      "id": "low",
+      "cat": 4,
+      "title": "Low scanner",
+      "spec": "120 mm horizontal plane",
+      "desc": "The horizontal fan checks low obstacles. Comparing it with the tilted scan helps separate walls from floor objects. Both front devices are on loan in the Pi plan.",
+      "link": "Sensor hub → Floor classifier",
+      "home": [
+        -63,
+        120,
+        292
+      ],
+      "delta": [
+        -105,
+        -5,
+        635
+      ]
+    },
+    "down": {
+      "id": "down",
+      "cat": 4,
+      "title": "Floor scanner",
+      "spec": "115 mm · 6° pitch · 20 Hz model",
+      "desc": "Three adjacent returns support a cable alert. With +0.2° drift every matching blank in the 10 mm, 4 mm noise study triggered too. The 20 Hz model requires a suitable borrowed sensor.",
+      "link": "Sensor hub → Floor classifier",
+      "home": [
+        63,
+        115,
+        292
+      ],
+      "delta": [
+        105,
+        -5,
+        635
+      ]
+    },
+    "tray": {
+      "id": "tray",
+      "cat": 5,
+      "title": "Removable cargo tray",
+      "spec": "0–5 kg modeled payload",
+      "desc": "Restraints hold a removable dummy load near the centre. Weigh the actual cargo and validate restraint strength and cleaning compatibility.",
+      "link": "Latch · Lid switches",
+      "home": [
+        0,
+        443,
+        0
+      ],
+      "delta": [
+        365,
+        295,
+        -145
+      ]
+    },
+    "latch": {
+      "id": "latch",
+      "cat": 5,
+      "title": "Latch and lid switches",
+      "spec": "Closed + locked feedback",
+      "desc": "The executive checks custody at pickup and receipt. A closed lid and an engaged latch require distinct feedback. The sender and receiver are simulated.",
+      "link": "Cargo PCB → Mission manager",
+      "home": [
+        0,
+        630,
+        226
+      ],
+      "delta": [
+        280,
+        270,
+        305
+      ]
+    },
+    "screen": {
+      "id": "screen",
+      "cat": 5,
+      "title": "Staff display",
+      "spec": "Rear interface · existing display",
+      "desc": "Shows the selected mission, handoff status and alerts. Staff authentication is simulated. The concept keeps patient information off the public display.",
+      "link": "Pi 5 · Mission manager",
+      "home": [
+        0,
+        547,
+        -280
+      ],
+      "delta": [
+        0,
+        285,
+        -380
+      ]
+    },
+    "pi": {
+      "id": "pi",
+      "cat": 3,
+      "title": "Raspberry Pi 5",
+      "spec": "4 GB · ROS 2 host",
+      "desc": "Runs the mission manager and navigation stack. Nav2 turns a destination into velocity requests. Test CPU load and cooling on a real Pi.",
+      "link": "Scans → Nav2 → Pico 2",
+      "home": [
+        -109,
+        290,
+        -98
+      ],
+      "delta": [
+        -116,
+        85,
+        -95
+      ]
+    },
+    "pico": {
+      "id": "pico",
+      "cat": 3,
+      "title": "Pico 2 controller",
+      "spec": "Encoder interface · command timeout",
+      "desc": "Reads shaft pulses, checks command freshness and coordinates the driver. A microcontroller watchdog does not replace independent motion isolation.",
+      "link": "Pi 5 ↔ Encoders → Driver",
+      "home": [
+        0,
+        290,
+        -98
+      ],
+      "delta": [
+        0,
+        85,
+        95
+      ]
+    },
+    "driver": {
+      "id": "driver",
+      "cat": 1,
+      "title": "Dual motor driver",
+      "spec": "Cytron MDDS30 candidate",
+      "desc": "Two power stages regulate the left and right motors. Verify inrush, thermal performance and energy returned to the supply while braking.",
+      "link": "Protected bus → L / R motors",
+      "home": [
+        109,
+        290,
+        -98
+      ],
+      "delta": [
+        116,
+        85,
+        -95
+      ]
+    },
+    "power": {
+      "id": "power",
+      "cat": 2,
+      "title": "Power distribution",
+      "spec": "PCB 01 · rail conversion",
+      "desc": "Illustrates protected branches for traction, compute and auxiliary loads. Conversion losses, fusing and conductor sizes require the actual load measurements.",
+      "link": "Battery → Driver + regulated loads",
+      "home": [
+        -109,
+        290,
+        106
+      ],
+      "delta": [
+        -116,
+        147,
+        95
+      ]
+    },
+    "hub": {
+      "id": "hub",
+      "cat": 4,
+      "title": "Sensor interface",
+      "spec": "PCB 03 · signal collection",
+      "desc": "The roof, low and down scans have different fields of view. Preserve frame IDs and timestamps before comparing the measurements.",
+      "link": "Scanner streams → Pi 5",
+      "home": [
+        0,
+        290,
+        106
+      ],
+      "delta": [
+        0,
+        147,
+        -95
+      ]
+    },
+    "cargo": {
+      "id": "cargo",
+      "cat": 5,
+      "title": "Cargo controller",
+      "spec": "PCB 04 · lock monitoring",
+      "desc": "Reads the lid and latch independently and reports their state. A failed verification keeps the handoff pending.",
+      "link": "Latch ↔ Mission manager",
+      "home": [
+        109,
+        290,
+        106
+      ],
+      "delta": [
+        116,
+        147,
+        95
+      ]
+    },
+    "hmi": {
+      "id": "hmi",
+      "cat": 3,
+      "title": "Display and audio",
+      "spec": "PCB 05 · HMI concept",
+      "desc": "Routes display status and optional audio notifications. Use accessible, redundant cues for staff. The HMI is outside the motion safety path.",
+      "link": "Pi 5 → Staff display",
+      "home": [
+        -109,
+        361,
+        -98
+      ],
+      "delta": [
+        -116,
+        209,
+        -95
+      ]
+    },
+    "dock": {
+      "id": "dock",
+      "cat": 2,
+      "title": "Dock interface",
+      "spec": "PCB 06 · charging concept",
+      "desc": "Illustrates monitoring alignment, contact state and charge status. The dock and battery need a verified matched charging solution.",
+      "link": "Dock contacts ↔ Battery monitor",
+      "home": [
+        0,
+        361,
+        -98
+      ],
+      "delta": [
+        0,
+        209,
+        95
+      ]
+    },
+    "safe": {
+      "id": "safe",
+      "cat": 2,
+      "title": "Motion inhibit",
+      "spec": "PCB 07 · independent path",
+      "desc": "Represents isolation and brake requests independently of the navigation computer. No safety rating or electrical validation is implied.",
+      "link": "Stop + bumper → Driver inhibit",
+      "home": [
+        109,
+        361,
+        -98
+      ],
+      "delta": [
+        116,
+        209,
+        -95
+      ]
+    },
+    "bms": {
+      "id": "bms",
+      "cat": 2,
+      "title": "Battery monitor",
+      "spec": "BMS · matched pack",
+      "desc": "Represents cell supervision, pack temperature and fault reporting. Specify the actual BMS with the battery supplier.",
+      "link": "Battery → Power distribution",
+      "home": [
+        0,
+        208,
+        70
+      ],
+      "delta": [
+        -116,
+        271,
+        95
+      ]
+    },
+    "fan": {
+      "id": "fan",
+      "cat": 3,
+      "title": "Active cooler",
+      "spec": "Pi thermal management",
+      "desc": "Airflow removes heat from the host. Check clearance, blocked vents and throttling during long missions.",
+      "link": "Pi 5 · Fan header",
+      "home": [
+        -109,
+        308,
+        -98
+      ],
+      "delta": [
+        -310,
+        145,
+        -210
+      ]
+    },
+    "sd": {
+      "id": "sd",
+      "cat": 3,
+      "title": "microSD card",
+      "spec": "32 GB · storage",
+      "desc": "Stores software, maps and logs. Archive data before replacing the operating system image.",
+      "link": "Pi 5 · Storage",
+      "home": [
+        -109,
+        286,
+        -153
+      ],
+      "delta": [
+        -330,
+        65,
+        -225
+      ]
+    },
+    "imu": {
+      "id": "imu",
+      "cat": 6,
+      "title": "Inertial sensor",
+      "spec": "Optional · outside base estimate",
+      "desc": "Orientation and acceleration can complement wheel odometry. Validate mounting and time synchronization.",
+      "link": "Proposed interface",
+      "home": [
+        0,
+        392,
+        0
+      ],
+      "delta": [
+        -455,
+        245,
+        -355
+      ]
+    },
+    "depth": {
+      "id": "depth",
+      "cat": 6,
+      "title": "Depth camera",
+      "spec": "Optional · outside base estimate",
+      "desc": "A point cloud could help detect overhangs missed by planar scans. Evaluate privacy and lighting.",
+      "link": "Proposed interface",
+      "home": [
+        0,
+        556,
+        277
+      ],
+      "delta": [
+        455,
+        343,
+        355
+      ]
+    },
+    "wifi": {
+      "id": "wifi",
+      "cat": 6,
+      "title": "Wireless antenna",
+      "spec": "Optional · outside base estimate",
+      "desc": "Connects the mission service to an approved network. The elevator is currently a local mock.",
+      "link": "Proposed interface",
+      "home": [
+        -165,
+        576,
+        -155
+      ],
+      "delta": [
+        -455,
+        441,
+        -355
+      ]
+    },
+    "audio": {
+      "id": "audio",
+      "cat": 6,
+      "title": "Speaker and microphone",
+      "spec": "Optional · outside base estimate",
+      "desc": "Would provide spoken status and assistance requests. Audio capture is outside the simulation.",
+      "link": "Proposed interface",
+      "home": [
+        165,
+        556,
+        -148
+      ],
+      "delta": [
+        455,
+        539,
+        355
+      ]
+    },
+    "nfc": {
+      "id": "nfc",
+      "cat": 6,
+      "title": "NFC reader",
+      "spec": "Optional · outside base estimate",
+      "desc": "Could check staff credentials at handoff. The demo does not authenticate real users.",
+      "link": "Proposed interface",
+      "home": [
+        0,
+        421,
+        -276
+      ],
+      "delta": [
+        -455,
+        637,
+        -355
+      ]
+    },
+    "load": {
+      "id": "load",
+      "cat": 6,
+      "title": "Load cell",
+      "spec": "Optional · outside base estimate",
+      "desc": "Could check a change in cargo weight after pickup or delivery.",
+      "link": "Proposed interface",
+      "home": [
+        0,
+        419,
+        0
+      ],
+      "delta": [
+        455,
+        245,
+        355
+      ]
+    },
+    "temp": {
+      "id": "temp",
+      "cat": 6,
+      "title": "Temperature probe",
+      "spec": "Optional · outside base estimate",
+      "desc": "Could record tray conditions. The enclosure has no verified cold chain capability.",
+      "link": "Proposed interface",
+      "home": [
+        142,
+        555,
+        124
+      ],
+      "delta": [
+        -455,
+        343,
+        -355
+      ]
+    },
+    "prox": {
+      "id": "prox",
+      "cat": 6,
+      "title": "Proximity pair",
+      "spec": "Optional · outside base estimate",
+      "desc": "Short-range sensors could cover gaps near the bumper.",
+      "link": "Proposed interface",
+      "home": [
+        0,
+        176,
+        290
+      ],
+      "delta": [
+        455,
+        441,
+        355
+      ]
+    },
+    "qr": {
+      "id": "qr",
+      "cat": 6,
+      "title": "QR imager",
+      "spec": "Optional · outside base estimate",
+      "desc": "An optical code could reference a delivery without displaying patient information.",
+      "link": "Proposed interface",
+      "home": [
+        0,
+        372,
+        -275
+      ],
+      "delta": [
+        -455,
+        539,
+        -355
+      ]
+    },
+    "dockir": {
+      "id": "dockir",
+      "cat": 6,
+      "title": "Docking optics",
+      "spec": "Optional · outside base estimate",
+      "desc": "Close-range markers could refine the final approach to the charging contacts.",
+      "link": "Proposed interface",
+      "home": [
+        0,
+        202,
+        -288
+      ],
+      "delta": [
+        455,
+        637,
+        355
+      ]
+    }
+  }
+}
